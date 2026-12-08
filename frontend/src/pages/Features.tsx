@@ -84,14 +84,14 @@ export const DETAILED_FEATURE_SECTIONS: DetailedFeatureSection[] = [
     badge: "KİŞİSEL ADRES",
     shortTitle: "terapist.co/adiniz",
     icon: AtSign,
-    title: "İnternette sadece size ait, akılda kalıcı bir adresiniz olur",
+    title: "İnternette adınızla yer alabileceğiniz bir adresiniz olur",
     subtitle:
-      "Tıpkı ofisinizin kapısındaki isimlik gibi, internette de kendi adınızla yer alırsınız. Danışanlarınız adınızı yazdığında karışık bağlantılar yerine doğrudan size ulaşır.",
+      "Kendi adınızla oluşturduğunuz profil adresini danışanlarınızla paylaşabilirsiniz. Böylece mesleki bilgilerinize ve randevu saatlerinize aynı bağlantıdan ulaşırlar.",
     simpleNote:
-      "Instagram, WhatsApp ve kartvizitinizde tek bir temiz adres paylaşırsınız.",
+      "Aynı adresi Instagram'da, WhatsApp'ta ve kartvizitinizde kullanabilirsiniz.",
     bullets: [
       "Tire veya karışık rakamlar olmadan kendi adınız",
-      "İsminizin yanında güven veren Onaylı Uzman rozeti",
+      "İsminizin yanında Onaylı Uzman rozeti",
       "Sosyal medya ve kartvizit için tek kalıcı bağlantı",
     ],
     relatedLink: {
@@ -110,7 +110,7 @@ export const DETAILED_FEATURE_SECTIONS: DetailedFeatureSection[] = [
     subtitle:
       "Teknik bilgiye hiç gerek yok. Hazır renklerden sevdiğinizi seçin; özgeçmişinizi, çalıştığınız alanları, YouTube videolarınızı ve podcast yayınlarınızı tek bir düzenli sayfada toplayın.",
     simpleNote:
-      "Danışanınız başka sitelerde kaybolmadan sizi kendi sayfanızda tanır.",
+      "Danışanlarınız mesleki bilgilerinizi ve içeriklerinizi aynı sayfada görür.",
     bullets: [
       "Tek tıkla değişen 4 sade görünüm ve renk seçimi",
       "Sayfadan çıkmadan açılan YouTube ve Spotify kutuları",
@@ -148,11 +148,11 @@ export const DETAILED_FEATURE_SECTIONS: DetailedFeatureSection[] = [
     badge: "ŞİFRELİ FORM VE QR",
     shortTitle: "Şifreli bağlantı ve QR kod",
     icon: LockKeyhole,
-    title: "Formlarınızı şifreyle koruyun, QR kodunuzla anında paylaşın",
+    title: "Formlarınızı şifreyle koruyun, profilinizi QR kodla paylaşın",
     subtitle:
-      "Seans öncesi ölçek veya ödev bağlantılarınız için şifre belirlersiniz; sadece şifreyi verdiğiniz danışanınız açabilir. Odanızdaki QR kodunuzu telefonla okutan danışanınız saniyeler içinde sayfanıza ulaşır.",
+      "Seans öncesi ölçek veya ödev bağlantılarınız için şifre belirlersiniz; şifreyi verdiğiniz danışanlar bu kaynakları açabilir. Odanızdaki QR kodu okutanlar profilinize ulaşır.",
     simpleNote:
-      "Kâğıt kalem kullanma veya uzun bağlantıları kopyalama zahmeti olmadan güvenli paylaşım yaparsınız.",
+      "Danışanlarınız uzun bağlantıları yazmadan profilinize ulaşabilir.",
     bullets: [
       "Sadece şifreyi verdiğiniz kişinin açabildiği özel bağlantılar",
       "Grup çalışmaları için başlangıç ve bitiş tarihli kayıt",
@@ -171,9 +171,8 @@ export const DETAILED_FEATURE_SECTIONS: DetailedFeatureSection[] = [
     icon: BarChart3,
     title: "Sayfanızı kaç kişinin ziyaret ettiğini ve nereden geldiğini görün",
     subtitle:
-      "Sade rakamlarla profilinize kaç kişinin girdiğini, Instagram'dan mı yoksa Google'dan mı geldiklerini ve hangi düğmelere tıkladıklarını anında görürsünüz.",
-    simpleNote:
-      "Danışanların özel sağlık bilgilerini asla kaydetmeyen, tamamen güvenli bir yapıdır.",
+      "Profilinizin ziyaretçi sayısını, ziyaretlerin Instagram veya Google gibi kaynaklarını ve bağlantı tıklamalarını panelinizden görebilirsiniz.",
+    simpleNote: "Ziyaretçi ölçümü danışanların sağlık bilgilerini kaydetmez.",
     bullets: [
       "Sayfanızı ziyaret eden kişi sayısı",
       "Instagram, Google ve QR kodunuzdan gelenlerin oranı",
@@ -194,7 +193,7 @@ export const DETAILED_FEATURE_SECTIONS: DetailedFeatureSection[] = [
     subtitle:
       "Birlikte eğitim veya süpervizyon aldığınız uzmanları profilinizde gösterebilirsiniz. Çalışmadığınız bir konuda veya takviminiz doluyken danışanınızı özel bir bağlantıyla güvendiğiniz meslektaşınıza yönlendirirsiniz.",
     simpleNote:
-      "Yıldız, puan veya yorum yarışı yoktur; sadece gerçek mesleki dayanışma vardır.",
+      "Meslektaş bağlantıları puanlama veya yorum sistemi olarak kullanılmaz.",
     bullets: [
       "Onaylı meslektaşlarınızla görünür uzmanlık bağı",
       "terapist.co/r/... bağlantısıyla kolay danışan yönlendirme",
@@ -633,7 +632,10 @@ export function Features() {
           <div className="ft-mosaic-center-card">
             <span className="ft-mosaic-tag">MERKEZ ADRESİNİZ</span>
             <strong>terapist.co/adiniz</strong>
-            <p>Tüm mesleki dünyanız tek bir sade bağlantıda birleşir.</p>
+            <p>
+              Profilinizi, randevu takviminizi ve kaynaklarınızı aynı adreste
+              paylaşın.
+            </p>
           </div>
           <div className="ft-mosaic-mini-grid">
             {DETAILED_FEATURE_SECTIONS.map((sec) => {
@@ -671,44 +673,12 @@ export function Features() {
             Bir özellik seçin, nasıl çalıştığını deneyin.
           </h2>
           <p>
-            Sayfalarca aşağı kaydırmadan tüm özellikleri tek ekranda
-            inceleyebilirsiniz.
+            Seçtiğiniz özelliğin açıklamasını ve örneğini üstte görün; diğer
+            özelliklere alttaki kartlardan geçin.
           </p>
         </div>
 
         <div className="ft-explorer-workspace">
-          <div
-            className="ft-explorer-nav-grid"
-            role="tablist"
-            aria-label="Özellik seçici"
-          >
-            {DETAILED_FEATURE_SECTIONS.map((sec) => {
-              const Icon = sec.icon;
-              const isActive = sec.id === activeFeature.id;
-              return (
-                <button
-                  key={sec.id}
-                  id={sec.id}
-                  type="button"
-                  role="tab"
-                  aria-selected={isActive}
-                  aria-controls="ft-explorer-stage-panel"
-                  className={`ft-selector-card${isActive ? " is-active" : ""}`}
-                  onClick={() => setActiveFeatureId(sec.id)}
-                >
-                  <div className="ft-selector-top">
-                    <span className="ft-selector-icon" aria-hidden="true">
-                      <Icon size={18} />
-                    </span>
-                    <span className="ft-selector-num">{sec.number}</span>
-                  </div>
-                  <strong>{sec.shortTitle}</strong>
-                  <span className="ft-selector-badge">{sec.badge}</span>
-                </button>
-              );
-            })}
-          </div>
-
           <div
             id="ft-explorer-stage-panel"
             role="tabpanel"
@@ -754,6 +724,43 @@ export function Features() {
             <div className="ft-explorer-stage-demo">
               {renderFeatureInteractiveDemo(activeFeature.id)}
             </div>
+          </div>
+
+          <div
+            className="ft-explorer-nav-grid"
+            role="tablist"
+            aria-label="Özellik seçici"
+          >
+            {DETAILED_FEATURE_SECTIONS.map((sec) => {
+              const Icon = sec.icon;
+              const isActive = sec.id === activeFeature.id;
+              return (
+                <button
+                  key={sec.id}
+                  id={sec.id}
+                  type="button"
+                  role="tab"
+                  aria-selected={isActive}
+                  aria-controls="ft-explorer-stage-panel"
+                  className={`ft-selector-card${isActive ? " is-active" : ""}`}
+                  onClick={() => {
+                    setActiveFeatureId(sec.id);
+                    document
+                      .getElementById("ft-explorer-stage-panel")
+                      ?.scrollIntoView({ behavior: "auto", block: "start" });
+                  }}
+                >
+                  <div className="ft-selector-top">
+                    <span className="ft-selector-icon" aria-hidden="true">
+                      <Icon size={18} />
+                    </span>
+                    <span className="ft-selector-num">{sec.number}</span>
+                  </div>
+                  <strong>{sec.shortTitle}</strong>
+                  <span className="ft-selector-badge">{sec.badge}</span>
+                </button>
+              );
+            })}
           </div>
         </div>
       </section>

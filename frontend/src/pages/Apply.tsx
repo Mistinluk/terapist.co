@@ -22,7 +22,7 @@ export function Apply() {
   usePageMetadata({
     title: "Uzman Olarak Katıl · Profil Adresini Sahiplen | terapist.co",
     description:
-      "terapist.co/adiniz biçiminde doğrulanmış klinik profilinizi, randevu takviminizi ve şifreli değerlendirme formlarınızı dakikalar içinde oluşturun.",
+      "terapist.co/adiniz biçimindeki profil adresinizi seçin; mesleki bilgilerinizi, randevu takviminizi ve şifreli formlarınızı ekleyin.",
     path: "/basvuru",
   });
   const [params] = useSearchParams();
@@ -80,7 +80,7 @@ export function Apply() {
           <h1>Mesleki profilinizi adım adım oluşturun.</h1>
           <p className="muted">
             Kendi özel adresinizi seçin, çalışma alanlarınızı işaretleyin ve
-            canlı önizlemede profilinizin nasıl görüneceğini anında takip edin.
+            canlı önizlemede profilinizin nasıl görüneceğini görün.
           </p>
         </div>
         <div className="apply-trust-pills" aria-label="Başvuru güvenceleri">

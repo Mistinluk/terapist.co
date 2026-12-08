@@ -58,8 +58,8 @@ export function SeoHubPage({
         "Terapist.co vs Linktr.ee, Klasik Web Sitesi, Calendly ve Pazar yerleri karşılaştırmaları; ruh sağlığı uzmanları için maliyet, KVKK ve randevu analizi.",
       eyebrow: "KARŞILAŞTIRMA MERKEZİ",
       h1Lead: "Size özel klinik altyapıyı",
-      h1Accent: "tüm alternatiflerle karşılaştırın!",
-      lead: "Linktr.ee, klasik web siteleri, genel takvim araçları ve komisyonlu pazar yerleri yerine neden ruh sağlığı uzmanları için tasarlanmış kişisel bir vitrin seçmelisiniz?",
+      h1Accent: "diğer araçlarla karşılaştırın.",
+      lead: "Linktr.ee, klasik web siteleri, genel takvim araçları ve randevu pazar yerleriyle Terapist.co arasındaki farkları inceleyin.",
     },
     "/cozumler": {
       label: "Klinik çözümler",
@@ -68,8 +68,8 @@ export function SeoHubPage({
       description:
         "Psikologlar için Link in Bio, çevrim içi terapi randevu takvimi, şifreli BDT/Şema formları, klinik QR masa kartı ve doğrulanmış meslektaş ağı.",
       eyebrow: "KLİNİK ÇÖZÜMLER",
-      h1Lead: "Klinik pratiğiniz için tek çatı:",
-      h1Accent: "randevu, şifreli form ve QR kart!",
+      h1Lead: "Klinik pratiğiniz için",
+      h1Accent: "randevu, şifreli form ve QR kart.",
       lead: "Psikologlar için Link in Bio, çevrim içi terapi randevu takvimi, şifreli BDT/Şema ön görüşme formları, dinamik QR masa kartı ve doğrulanmış meslektaş ağı.",
     },
     "/rehber": {
@@ -80,7 +80,7 @@ export function SeoHubPage({
         "Klinik psikologlar için dijital kimlik, BDT/Şema ve Çift/EMDR terapistleri için pratik kurulum ve terapide KVKK veri minimizasyonu rehberleri.",
       eyebrow: "UZMAN REHBERLERİ",
       h1Lead: "Ruh sağlığı uzmanları için",
-      h1Accent: "dijital kimlik, SEO ve KVKK rehberleri!",
+      h1Accent: "dijital kimlik, SEO ve KVKK rehberleri.",
       lead: "Klinik psikologlar için dijital kimlik kurulumu, BDT/Şema ve Çift/EMDR pratiklerine özel profil mimarisi ve terapide KVKK veri minimizasyonu ilkeleri.",
     },
   };
@@ -188,8 +188,8 @@ export function SeoHubPage({
             <span className="seo-summary-badge">HIZLI BAKIŞ</span>
             <h2>Terapist.co neden farklı?</h2>
             <p>
-              Genel amaçlı link ve takvim araçlarının aksine yalnızca ruh
-              sağlığı uzmanlarının klinik ihtiyaçları için tasarlandı.
+              Profil, randevu takvimi ve şifreli kaynaklar ruh sağlığı
+              uzmanlarının kullanımına göre bir arada sunulur.
             </p>
           </div>
           <ul className="seo-hero-checklist">

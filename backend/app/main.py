@@ -259,7 +259,7 @@ def aydinlatma():
     """Formda gösterilecek metni ve talepte doğrulanacak sürümü döndürür.
 
     İçerik merkezi ayarlardan gelir; hukuki metin bu uçta üretilmez.
-    gelistirme işareti, arayüzde örnek ortam uyarısını görünür kılar.
+    gelistirme işareti, API tüketicilerine ortam bilgisini sağlar.
     """
     return {
         "surum": settings.aydinlatma_surumu,

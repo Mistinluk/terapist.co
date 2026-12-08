@@ -20,8 +20,6 @@ import {
 import { Directory } from "./pages/Directory";
 import { Features } from "./pages/Features";
 import { Home } from "./pages/Home";
-import { useApi } from "./lib/useApi";
-import { Aydinlatma } from "./lib/api";
 import { useAuth, Protected } from "./lib/auth";
 import { Login } from "./pages/Login";
 import { Apply } from "./pages/Apply";
@@ -78,7 +76,6 @@ export function isProfileRoute(pathname: string): boolean {
 }
 
 export default function App() {
-  const legal = useApi<Aydinlatma>("/aydinlatma");
   const { user, logout } = useAuth();
   const [error, setError] = useState("");
   const [menuOpen, setMenuOpen] = useState(false);
@@ -138,12 +135,6 @@ export default function App() {
       >
         İçeriğe geç
       </a>
-      {legal.data?.gelistirme && (
-        <div className="dev-banner">
-          Geliştirme önizlemesi · Profiller kurgusaldır. Gerçek danışan bilgisi
-          girmeyin.
-        </div>
-      )}
       {!profileRoute && (
         <header className={`site-header${whiteLabel ? " is-whitelabel" : ""}`}>
           <div className="header-inner">

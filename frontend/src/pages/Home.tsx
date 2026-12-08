@@ -30,7 +30,7 @@ const setupSteps = [
     number: "01",
     badge: "ADIM 01 · ~30 SN",
     title: "İsminize özel adresinizi ayırın",
-    text: "Başkası almadan terapist.co/adiniz adresinizi seçin ve mesleki kimliğinizi güvenceye alın.",
+    text: "terapist.co/adiniz biçimindeki profil adresinizi seçerek başvurunuza başlayın.",
     chips: ["terapist.co/adiniz", "Kalıcı URL"],
   },
   {
@@ -111,8 +111,7 @@ const PLATFORM_FEATURES = [
     icon: AtSign,
     badge: "KİŞİSEL ADRES",
     title: "Size özel terapist.co/kullaniciadi",
-    summary:
-      "İsminiz başkası tarafından alınmadan kalıcı mesleki adresinizi bugün ayırın.",
+    summary: "İsminize uygun profil adresini seçerek başvurunuza başlayın.",
     tags: ["Tire ve ek yok", "Doğrulanmış rozet", "Kurucu uzman halkası"],
     previewPill: "terapist.co/adiniz",
   },
@@ -559,10 +558,10 @@ export function Home() {
             size özel <em>profil adresinizi şimdi sahiplenin!</em>
           </h1>
           <p className="lt-hero-lead">
-            İsminize özel <strong>terapist.co/adiniz</strong> adresinizi başkası
-            almadan ayırın. Doğrulanmış uzman profilinizi, Google Takvim uyumlu
-            randevu ve bekleme listenizi, şifreli değerlendirme formlarınızı ve
-            QR kodunuzu tek bağlantıda birleştirin.
+            İsminize özel <strong>terapist.co/adiniz</strong> adresinizi seçin.
+            Uzman profilinizi, Google Takvim uyumlu randevu ve bekleme
+            listenizi, şifreli değerlendirme formlarınızı ve QR kodunuzu tek
+            bağlantıda birleştirin.
           </p>
 
           <form
@@ -621,7 +620,10 @@ export function Home() {
           <h2 id="features-title">
             Neden profil adresinizi bugün almalısınız?
           </h2>
-          <p>İhtiyacınız olan tüm klinik araçlar tek adreste.</p>
+          <p>
+            Profilinizi, randevu takviminizi ve kaynaklarınızı tek yerden
+            yönetin.
+          </p>
         </div>
         <div className="home-features-bento lt-features-bento lt-bento-asymmetric">
           {PLATFORM_FEATURES.map((feature) => {
@@ -748,8 +750,7 @@ export function Home() {
               <h3>Mesleki künyenizi oluşturun</h3>
               <p>
                 Özgeçmişinizi, eğitim bilgilerinizi ve çalıştığınız danışan
-                gruplarını sade ve şeffaf biçimde sunun. Etik bir profile sahip
-                olun.
+                gruplarını anlaşılır biçimde paylaşın.
               </p>
               <Link
                 to="/rehber/klinik-psikolog-dijital-kimlik"

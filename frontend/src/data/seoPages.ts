@@ -76,7 +76,7 @@ export const SEO_PAGES: SeoPageData[] = [
       "Terapist.co vs Linktr.ee | Psikologlar İçin Linktree Alternatifi",
     metaDescription:
       "Klinik psikologlar ve terapistler için Terapist.co ile Linktr.ee karşılaştırması: Doğrulanmış uzman rozeti, şifreli BDT/Şema formları, randevu takvimi ve KVKK uyumu.",
-    lead: "Linktr.ee içerik üreticileri ve e-ticaret markaları için harika bir genel bağlantı aracıdır; ancak klinik psikologların ihtiyaç duyduğu diploma doğrulaması, şifreli değerlendirme formları, Google Takvim eşitlemeli randevu akışı ve etik meslektaş yönlendirme ağı yalnızca Terapist.co'da yerleşik olarak sunulur.",
+    lead: "Linktr.ee genel amaçlı bir bağlantı sayfasıdır. Terapist.co ise klinik psikologlar için diploma doğrulaması, şifreli değerlendirme formları, Google Takvim eşitlemeli randevu akışı ve meslektaş yönlendirme ağını aynı profilde sunar.",
     competitorName: "Linktr.ee",
     terapistTagline:
       "Klinik psikologlar ve terapistler için uzmanlık altyapısı",
@@ -173,30 +173,30 @@ export const SEO_PAGES: SeoPageData[] = [
     pillarsEyebrow: "NEDEN TERAPİST.CO?",
     pillarsTitle: "Genel bağlantı listesi yerine klinik mikro site.",
     pillarsSubtitle:
-      "Danışanlarınız Instagram veya Google üzerinden profilinize tıkladığında sıradan bir düğme listesi değil, güven veren bir uzman sayfası görür.",
+      "Danışanlarınız Instagram veya Google üzerinden profilinize geldiğinde mesleki bilgilerinizi ve uygun saatlerinizi görebilir.",
     pillars: [
       {
         badge: "KLİNİK GÜVEN",
-        title: "terapist.co/adiniz uzantısıyla anında mesleki prestij",
+        title: "İsminize özel, doğrulanmış profil adresi",
         description:
-          "Sosyal medya biyografinizde terapist.co/adiniz paylaşmak, ziyaretçiye daha tıklamadan önce doğrulanmış bir ruh sağlığı uzmanıyla karşılaştığını hissettirir.",
+          "Sosyal medya biyografinizde terapist.co/adiniz adresini paylaşarak danışanları doğrulama ve mesleki bilgilerinizin bulunduğu profilinize yönlendirebilirsiniz.",
       },
       {
         badge: "HEPSİ BİR ARADA",
         title: "Bağlantılar, takvim, formlar ve QR kart tek panelde",
         description:
-          "Linktr.ee kullanırken ayrıca takvim aracı, form aracı ve QR oluşturucu yönetmek yerine tüm klinik dijital araçlarınızı tek çalışma alanından yönetin.",
+          "Bağlantılarınızı, takviminizi, formlarınızı ve QR kartınızı aynı çalışma alanından yönetebilirsiniz.",
       },
       {
         badge: "ETİK MİMARİ",
         title: "Puanlama, yıldız veya yanıltıcı yorum olmadan şeffaf tanıtım",
         description:
-          "Terapi sürecini ticari bir ürün gibi yıldızlayan sistemlerin aksine, eğitiminizi, çalıştığınız ekolleri ve meslektaş bağlarınızı etik çerçevede sunun.",
+          "Profilinizde yıldız puanları yerine eğitiminiz, çalıştığınız ekoller ve meslektaş bağlarınız yer alır.",
       },
     ],
     stepsTitle: "Linktr.ee'den Terapist.co'ya 3 dakikada geçin.",
     stepsSubtitle:
-      "Mevcut bağlantılarınızı kaybetmeden çok daha güçlü bir klinik profile geçiş yapın.",
+      "Mevcut bağlantılarınızı koruyarak klinik profilinize taşıyın.",
     steps: [
       {
         number: "01",
@@ -253,7 +253,7 @@ export const SEO_PAGES: SeoPageData[] = [
       "Terapist.co vs Klasik Psikolog Web Sitesi | Hız, Maliyet ve SEO Karşılaştırması",
     metaDescription:
       "Kişisel psikolog web sitesi yaptırmak mı yoksa Terapist.co mikro sitesi mi? Barındırma, SSL, randevu takvimi, şifreli formlar ve SEO avantajlarını karşılaştırın.",
-    lead: "Ajanslara yüksek bütçeler ödeyip aylarca WordPress kurulumu, SSL sertifikası, eklenti güncellemeleri ve mobil uyum sorunlarıyla uğraşmak yerine; klinik psikologlar için hazır tasarlanmış, hızlı ve doğrulanmış mikro sitenizi dakikalar içinde yayına alın.",
+    lead: "Klinik psikologlar için hazırlanmış profilinizi seçtiğiniz adreste yayına alabilirsiniz. Barındırma, SSL, güncelleme ve mobil uyum için ayrı bir site yönetmeniz gerekmez.",
     competitorName: "Klasik Web Sitesi",
     terapistTagline:
       "Dakikalar içinde hazır, sıfır teknik bakım gerektiren klinik profil",
@@ -277,7 +277,7 @@ export const SEO_PAGES: SeoPageData[] = [
       },
       {
         label: "Doğrulanmış Uzman Rozeti",
-        terapistValue: "Yerleşik Güven Sinyali",
+        terapistValue: "Doğrulanmış uzman rozeti",
         competitorValue: "Bağımsız doğrulama kanıtı yok",
       },
     ],
@@ -295,7 +295,7 @@ export const SEO_PAGES: SeoPageData[] = [
       {
         feature: "Mobil Deneyim ve Hız",
         terapistCo:
-          "Instagram ve WhatsApp içi tarayıcılarda anında açılan ultra hafif arayüz",
+          "Instagram ve WhatsApp içi tarayıcılara uyarlanmış mobil arayüz",
         competitor:
           "Ağır temalar ve eklentiler nedeniyle mobilde yavaş açılma riski",
         terapistHighlight: true,
@@ -332,21 +332,21 @@ export const SEO_PAGES: SeoPageData[] = [
       },
     ],
     pillarsEyebrow: "NEDEN MİKRO SİTE?",
-    pillarsTitle: "Teknik detaylarla değil, danışanlarınızla ilgilenin.",
+    pillarsTitle: "Web sitenizin teknik bakımıyla uğraşmayın.",
     pillarsSubtitle:
-      "Klasik bir web sitesinin getirdiği sunucu, güvenlik ve güncelleme yükünü tamamen ortadan kaldırıyoruz.",
+      "Barındırma, güvenlik güncellemeleri ve mobil uyum platform tarafından yönetilir.",
     pillars: [
       {
         badge: "SIFIR TEKNİK YÜK",
         title: "Sunucu, SSL veya bozulan eklenti derdi yok",
         description:
-          "Sağlık alanında güvenli bağlantı ve KVKK uyumu kritiktir. Terapist.co tüm altyapı güvenliğini, hız optimizasyonunu ve mobil uyumu sizin yerinize yönetir.",
+          "Terapist.co barındırma, bağlantı güvenliği ve mobil görünüm gibi teknik işleri sizin yerinize yönetir.",
       },
       {
         badge: "YÜKSEK DÖNÜŞÜM",
         title: "Danışanın aradığı her bilgi tek ekranda, net hiyerarşide",
         description:
-          "Karmaşık menüler arasında kaybolan ziyaretçiler yerine; uzmanlığınızı, ücretinizi, uygun saatlerinizi ve kaynaklarınızı tek bakışta sunan modern yapı.",
+          "Uzmanlığınız, ücretiniz, uygun saatleriniz ve paylaştığınız kaynaklar profilinizde bir arada görünür.",
       },
       {
         badge: "HİBRİT KULLANIM",
@@ -379,19 +379,19 @@ export const SEO_PAGES: SeoPageData[] = [
       {
         question: "Zaten bir web sitem varsa Terapist.co bana ne kazandırır?",
         answer:
-          "Mevcut web sitenize canlı 'Doğrulanmış Terapist' rozeti ekleyebilir, Instagram/LinkedIn trafiğinizi çok daha hızlı dönüşüm sağlayan terapist.co/adiniz mikro sitenize yönlendirebilir ve şifreli BDT/Şema form kilidi ile meslektaş yönlendirme ağından yararlanabilirsiniz.",
+          "Mevcut web sitenize canlı 'Doğrulanmış Terapist' rozeti ekleyebilir, Instagram ve LinkedIn ziyaretçilerini terapist.co/adiniz profilinize yönlendirebilir; şifreli BDT/Şema formlarını ve meslektaş yönlendirme ağını kullanabilirsiniz.",
       },
       {
         question:
           "Arama motorlarında (Google) ismim arandığında profilim çıkar mı?",
         answer:
-          "Evet. Doğrulanmış tüm uzman profilleri Schema.org/Person yapılandırılmış verisi, dinamik meta etiketleri ve otomatik sitemap.xml kaydıyla Google'da isminiz ve uzmanlık alanlarınızla hızla indekslenir.",
+          "Doğrulanmış uzman profilleri, adınızın ve uzmanlık alanlarınızın arama motorları tarafından anlaşılması için Schema.org/Person verisi, meta etiketleri ve sitemap.xml kaydıyla yayımlanır. Google'da görünme zamanı arama motoruna bağlıdır.",
       },
       {
         question:
           "Profilimdeki bilgileri istediğim zaman değiştirebilir miyim?",
         answer:
-          "Evet. Yazılımcıya veya ajansa ihtiyaç duymadan çalışma alanınızdan ücretinizi, saatlerinizi, biyografinizi, temalarınızı ve bağlantılarınızı saniyeler içinde güncelleyebilirsiniz.",
+          "Evet. Ücretinizi, saatlerinizi, biyografinizi, temalarınızı ve bağlantılarınızı çalışma alanınızdan kendiniz güncelleyebilirsiniz.",
       },
     ],
   },
@@ -406,8 +406,8 @@ export const SEO_PAGES: SeoPageData[] = [
     titleAccent: "komisyonsuz ve bağımsız mesleki kimlik.",
     metaTitle: "Terapist.co vs pazar yerleri | Komisyonsuz Psikolog Platformu",
     metaDescription:
-      "Yüksek seans komisyonları ve yıldızlı puanlama dayatan çevrim içi terapi pazar yerleri yerine, Terapist.co ile %0 komisyonlu bağımsız klinik profilinizi oluşturun.",
-    lead: "Çevrim içi terapi pazar yerleri her seanstan yüksek komisyon keser, profilinizin altında rakip uzmanları önerir ve terapi sürecini yıldızlı müşteri yorumlarıyla ticari bir yarışa sokar. Terapist.co ise bağımsızlığınızı koruyan, %0 komisyonlu kişisel dijital adresinizdir.",
+      "Terapist.co'da %0 seans komisyonuyla bağımsız profilinizi oluşturun. Randevu, uzman doğrulaması ve meslektaş yönlendirmesini pazar yerleriyle karşılaştırın.",
+    lead: "Bazı çevrim içi terapi pazar yerleri seanslardan komisyon alır ve uzmanları puanlarla sıralar. Terapist.co'da kendi profil adresinizi kullanır, ücretinizi belirlersiniz; seanslardan komisyon alınmaz.",
     competitorName: "Terapi pazar yerleri",
     terapistTagline:
       "%0 seans komisyonu, etik tanıtım ve tamamen size ait dijital adres",
@@ -495,16 +495,16 @@ export const SEO_PAGES: SeoPageData[] = [
         badge: "ETİK ÇERÇEVE",
         title: "Ruh sağlığı etiğine saygılı tanıtım standardı",
         description:
-          "Tedavi garantisi veren ifadeler, manipülatif yorumlar veya reklam sıralamaları yerine; eğitim, ekol, süpervizyon ve doğrulanmış kimlik bilgisi sunulur.",
+          "Profilinizde tedavi vaadi veya yıldız puanı yerine eğitiminiz, çalıştığınız ekoller, süpervizyon bağlarınız ve doğrulanmış kimliğiniz görünür.",
       },
       {
         badge: "GERÇEK MESLEKTAŞ AĞI",
-        title: "Algoritmik rekabet yerine dayanışma ve etik referans",
+        title: "Meslektaş önerilerinizi kendiniz belirleyin",
         description:
           "Çalışmadığınız bir danışan grubu geldiğinde terapist.co/r/... bağlantısıyla güvendiğiniz doğrulanmış bir meslektaşınıza şeffaf biçimde yönlendirin.",
       },
     ],
-    stepsTitle: "Bağımsız dijital pratiğinize hemen başlayın.",
+    stepsTitle: "Bağımsız profilinizi oluşturun.",
     stepsSubtitle:
       "Üç adımda kendi adresinizi sahiplenin ve komisyonsuz randevu akışına geçin.",
     steps: [
@@ -529,7 +529,7 @@ export const SEO_PAGES: SeoPageData[] = [
         question:
           "Terapist.co üzerinden gelen danışanlar için seans ücreti kesintisi var mı?",
         answer:
-          "Hayır, kesinlikle yoktur. Terapist.co seanslarınızdan veya randevu taleplerinizden hiçbir komisyon almaz.",
+          "Hayır. Terapist.co seanslarınızdan veya randevu taleplerinizden komisyon almaz.",
       },
       {
         question: "Profilimde neden danışan yorumları veya yıldız puanı yok?",
@@ -551,12 +551,12 @@ export const SEO_PAGES: SeoPageData[] = [
     footerLabel: "Terapist.co vs Takvim Araçları",
     eyebrow: "KARŞILAŞTIRMA · TERAPİST.CO VS CALENDLY",
     titleDark: "Terapist.co vs Calendly:",
-    titleAccent: "satış toplantısı değil, klinik randevu deneyimi.",
+    titleAccent: "danışanlara uygun bir randevu akışı.",
     metaTitle:
       "Terapist.co vs Calendly | Psikologlar İçin Çevrim içi Randevu ve Takvim Sistemi",
     metaDescription:
-      "Genel toplantı araçları (Calendly vb.) yerine psikologlar için geliştirilmiş Terapist.co akıllı takvim, Google Takvim eşitlemesi, bekleme listesi ve KVKK aydınlatma akışı.",
-    lead: "Calendly gibi araçlar kurumsal satış ve iş toplantıları için tasarlanmıştır. Bir danışanın ilk terapi randevusu talep ederken ihtiyaç duyduğu uzmanlık bağlamı, KVKK aydınlatma onayı, tanı/not istemeyen güvenli form yapısı ve takvim doluyken devreye giren Bekleme Listesi yalnızca Terapist.co'da bir aradadır.",
+      "Psikologlar için randevu takvimi: Google Takvim eşitlemesi, bekleme listesi ve KVKK aydınlatma akışı. Terapist.co'yu genel toplantı araçlarıyla karşılaştırın.",
+    lead: "Calendly genel toplantılar için tasarlanmıştır. Terapist.co'da danışan önce uzmanlık bilgilerinizi görür, uygun saat seçer ve KVKK aydınlatmasını onaylayarak talep gönderir. Form tanı veya seans notu istemez; takvim doluysa bekleme listesi açılabilir.",
     competitorName: "Calendly / Genel Takvimler",
     terapistTagline:
       "Psikoterapi sürecine uygun, KVKK aydınlatmalı randevu ve bekleme listesi",
@@ -586,7 +586,7 @@ export const SEO_PAGES: SeoPageData[] = [
     ],
     comparisonTitle: "Terapist.co Klinik Takvim vs Genel Toplantı Araçları",
     comparisonSubtitle:
-      "Danışanın ilk temas anından randevu onayına kadar uzanan deneyimin karşılaştırması.",
+      "İlk iletişimden randevu onayına kadar izlenen adımları karşılaştırın.",
     comparisonRows: [
       {
         feature: "İlk İzlenim ve Uzman Bağlamı",
@@ -637,7 +637,7 @@ export const SEO_PAGES: SeoPageData[] = [
         badge: "GOOGLE TAKVİM EŞİTLEME",
         title: "Özel etkinliklerinizin adını paylaşmadan çakışmaları önleyin",
         description:
-          "Google Takvim’inizdeki kişisel veya diğer klinik etkinliklerinizin başlık ve açıklamaları dışarıya asla yansımaz; yalnızca o saat dilimi meşgul olarak işaretlenir.",
+          "Google Takvim’inizdeki kişisel veya klinik etkinliklerin başlık ve açıklamaları profilinizde gösterilmez; yalnızca ilgili saat meşgul görünür.",
       },
       {
         badge: "BEKLEME LİSTESİ",
@@ -701,12 +701,12 @@ export const SEO_PAGES: SeoPageData[] = [
     footerLabel: "Terapist.co vs Standart Bio Araçları",
     eyebrow: "KARŞILAŞTIRMA · TERAPİST.CO VS BEACONS VE BENTO",
     titleDark: "Terapist.co vs Standart Bio Araçları:",
-    titleAccent: "fenomen şablonları değil, klinik tasarım sistemi.",
+    titleAccent: "ruh sağlığı uzmanlarına uygun profil tasarımı.",
     metaTitle:
       "Terapist.co vs Beacons, Bento ve Standart Bio Araçları | Terapist Profili",
     metaDescription:
-      "Beacons, Bento.me ve Campsite gibi içerik üreticisi araçları yerine psikologlar için geliştirilmiş Terapist.co: 4 klinik tema, şifreli formlar ve QR masa kartı.",
-    lead: "Beacons, Bento.me veya Stan Store gibi araçlar ürün satışı, sponsorluk ve içerik üreticisi paketleri için üretilmiştir. Terapist.co ise dingin tipografi, klinik güven veren 4 özel tasarım tarzı, şifreli değerlendirme formları ve meslektaş ağıyla yalnızca ruh sağlığı uzmanları için inşa edilmiştir.",
+      "Terapist.co'nun 4 profil teması, şifreli formları ve QR masa kartını Beacons, Bento.me ve Campsite gibi biyografi araçlarıyla karşılaştırın.",
+    lead: "Beacons, Bento.me ve Stan Store içerik üreticilerine yönelik araçlar sunar. Terapist.co'nun 4 profil tasarımı, şifreli değerlendirme formları ve meslektaş ağı ruh sağlığı uzmanlarının kullanımına göre hazırlanmıştır.",
     competitorName: "Beacons / Bento / Genel Bio",
     terapistTagline:
       "Psikoterapi estetiğine uygun 4 özel tasarım tarzı ve klinik modüller",
@@ -720,7 +720,7 @@ export const SEO_PAGES: SeoPageData[] = [
       },
       {
         label: "Dil ve Terminoloji",
-        terapistValue: "%100 Türkçe Klinik Terminoloji",
+        terapistValue: "Türkçe klinik terimler",
         competitorValue: "İngilizce / Yabancı Arayüz",
       },
       {
@@ -773,7 +773,7 @@ export const SEO_PAGES: SeoPageData[] = [
     pillarsEyebrow: "KLİNİK ESTETİK",
     pillarsTitle: "Danışana güven veren sakin ve modern arayüz.",
     pillarsSubtitle:
-      "Göz yoran reklam blokları yerine mesleki ciddiyetinizi yansıtan tasarım sistemi.",
+      "Profilinizde eğitiminiz, çalışma alanlarınız ve kaynaklarınız öne çıkar.",
     pillars: [
       {
         badge: "4 TASARIM TARZI",
@@ -791,10 +791,10 @@ export const SEO_PAGES: SeoPageData[] = [
         badge: "MARKA GİZLEME",
         title: "Kendi klinik markanızı bağımsız bir vitrine dönüştürün",
         description:
-          "marka gizleme (White-Label) özelliğiyle platform logosunu gizleyerek yalnızca kendi uzman adınızın ve renklerinizin konuştuğu bir mikro site kullanın.",
+          "Marka gizleme (White-Label) seçeneğiyle platform logosunu kaldırıp profilinizde kendi adınızı ve renklerinizi kullanın.",
       },
     ],
-    stepsTitle: "Klinik mikro sitenizi hemen özelleştirin.",
+    stepsTitle: "Klinik profilinizin görünümünü seçin.",
     stepsSubtitle:
       "Dakikalar içinde kendi renk ve tipografi dilinizi oluşturun.",
     steps: [
@@ -823,7 +823,7 @@ export const SEO_PAGES: SeoPageData[] = [
       {
         question: "Gömülü Spotify ve YouTube videoları sayfayı yavaşlatır mı?",
         answer:
-          "Hayır. Gömülü medya bileşenleri yalnızca danışan ilgili kaynağın önizleme düğmesine tıkladığında (isteğe bağlı yükleme) yüklenir; böylece sayfa açılış hızı her zaman maksimumda kalır.",
+          "Gömülü medya, danışan ilgili kaynağın önizleme düğmesine tıkladığında yüklenir. Bu, oynatıcıların sayfa açılırken yüklenmesini önler.",
       },
     ],
   },
@@ -839,11 +839,11 @@ export const SEO_PAGES: SeoPageData[] = [
     footerLabel: "Psikologlar İçin Link in Bio",
     eyebrow: "KLİNİK ÇÖZÜM · PSİKOLOGLAR İÇİN LINK IN BIO",
     titleDark: "Psikologlar için Link in Bio:",
-    titleAccent: "tüm mesleki dünyanız tek bir adreste.",
+    titleAccent: "profiliniz, takviminiz ve kaynaklarınız tek adreste.",
     metaTitle: "Psikologlar İçin Link in Bio ve Dijital Profil | Terapist.co",
     metaDescription:
       "Instagram, LinkedIn ve kartvizitiniz için psikologlara özel Link in Bio: terapist.co/adiniz ile doğrulanmış uzman profili, randevu takvimi ve şifreli formlar.",
-    lead: "Instagram ve LinkedIn biyografinizde tek bir bağlantı hakkınız var. Bu bağlantıyı sıradan bir bağlantı listesine değil; uzmanlığınızı doğrulayan, uygun saatlerinizi gösteren ve danışanlarınıza şifreli formlar sunan terapist.co/adiniz mikro sitenize dönüştürün.",
+    lead: "Instagram ve LinkedIn biyografinizdeki bağlantıdan danışanlarınızı terapist.co/adiniz profilinize yönlendirin. Burada mesleki bilgilerinizi, uygun saatlerinizi ve şifreli formlarınızı bir arada sunabilirsiniz.",
     competitorName: "Standart Bio Linki",
     terapistTagline:
       "Doğrulanmış uzman profili, takvim, şifreli kaynaklar ve meslektaş ağı",
@@ -872,7 +872,7 @@ export const SEO_PAGES: SeoPageData[] = [
     ],
     comparisonTitle: "Neden Psikologlara Özel Bir Link-in-Bio?",
     comparisonSubtitle:
-      "Sosyal medyadan gelen ziyaretçinin profilinizde geçirdiği ilk 10 saniyeyi güvene dönüştüren özellikler.",
+      "Sosyal medyadan gelen ziyaretçilerin sizi tanımasına yardımcı olan profil özellikleri.",
     comparisonRows: [
       {
         feature: "Üst Profil Başlığı ve Rozetler",
@@ -974,7 +974,7 @@ export const SEO_PAGES: SeoPageData[] = [
       "Psikolog Randevu Sistemi ve Çevrim içi Terapi Takvimi | Terapist.co",
     metaDescription:
       "Klinik psikologlar için çevrim içi ve yüz yüze randevu takvimi: Google Takvim çakışma kontrolü, dolu takvimler için bekleme listesi ve KVKK uyumlu talep formu.",
-    lead: "WhatsApp ve DM üzerinden saat sorma trafiğini sonlandırın. Haftalık çalışma saatlerinizi yayımlayın, Google Takvim eşitlemesiyle çakışmaları otomatik önleyin ve takviminiz dolduğunda ziyaretçileri bekleme listesine alın.",
+    lead: "WhatsApp ve DM üzerinden tek tek uygun saat bildirmek yerine haftalık çalışma saatlerinizi profilinizde gösterin. Google Takvim eşitlemesi dolu saatleri kapatır; takviminiz dolduğunda ziyaretçiler bekleme listesine katılabilir.",
     competitorName: "Manuel DM / WhatsApp Trafiği",
     terapistTagline:
       "Otomatik uygunluk gösterimi, Google Takvim eşitlemesi ve bekleme listesi",
@@ -1038,13 +1038,14 @@ export const SEO_PAGES: SeoPageData[] = [
       },
     ],
     pillarsEyebrow: "RANDEVU AKIŞI",
-    pillarsTitle: "Sınırları net, yönetimi zahmetsiz takvim.",
+    pillarsTitle:
+      "Çalışma saatlerinizi ve randevu taleplerini tek yerden yönetin.",
     pillarsSubtitle:
       "Çevrim içi ve yüz yüze seanslarınız için esnek çalışma saatleri tanımlayın.",
     pillars: [
       {
         badge: "HAFTALIK EDİTÖR",
-        title: "Gün ve saat aralıklarınızı saniyeler içinde güncelleyin",
+        title: "Gün ve saat aralıklarınızı kolayca güncelleyin",
         description:
           "Hangi günler çevrim içi, hangi günler kliniğinizde yüz yüze görüşme yaptığınızı haftalık program düzenleyicisinden kolayca belirleyin.",
       },
@@ -1061,7 +1062,7 @@ export const SEO_PAGES: SeoPageData[] = [
           "Bekleme listesi formu sayesinde sizinle çalışmak isteyen danışanlar iletişim bilgilerini ve uygun zaman dilimlerini güvenle bırakır.",
       },
     ],
-    stepsTitle: "Çevrim içi randevu takviminizi hemen devreye alın.",
+    stepsTitle: "Çevrim içi randevu takviminizi oluşturun.",
     stepsSubtitle: "Üç adımda DM trafiğinden düzenli randevu akışına geçin.",
     steps: [
       {
@@ -1072,12 +1073,12 @@ export const SEO_PAGES: SeoPageData[] = [
       {
         number: "02",
         title: "Google Takvim bağlantısını tamamlayın",
-        text: "Kişisel takviminizle eşitleyerek çifte randevu riskini sıfırlayın.",
+        text: "Kişisel takviminizle eşitleyerek saat çakışmalarını önlemeye yardımcı olun.",
       },
       {
         number: "03",
         title: "Talepleri çalışma alanınızdan yönetin",
-        text: "Gelen randevu ve bekleme listesi kayıtlarını bildirimlerle anında görün.",
+        text: "Gelen randevu ve bekleme listesi taleplerini bildirimlerden takip edin.",
       },
     ],
     faqs: [
@@ -1107,7 +1108,7 @@ export const SEO_PAGES: SeoPageData[] = [
       "Şifreli BDT ve Şema Terapi Form Bağlantıları (Link Lock) | Terapist.co",
     metaDescription:
       "Klinik psikologlar için şifreli bağlantı (Link Lock) modülü: BDT düşünce kayıtlarını, Şema ölçeklerini ve seans ödevlerini yalnızca PIN kodunu bilen danışanlarınızla paylaşın.",
-    lead: "BDT düşünce kayıt formlarını, Şema modları öz değerlendirme ölçeklerini veya seans içi çalışma kâğıtlarını herkese açık paylaşmak yerine; Terapist.co'nun şifreli bağlantı (Link Lock) modülüyle yalnızca belirlediğiniz PIN kodunu bilen aktif danışanlarınızın erişimine açın.",
+    lead: "BDT düşünce kayıt formlarınızı, Şema ölçeklerinizi ve çalışma kâğıtlarınızı şifreli bağlantılarla paylaşın. Böylece bu kaynaklara yalnızca verdiğiniz PIN kodunu bilen danışanlar erişebilir.",
     competitorName: "Açık PDF / WhatsApp Dosyası",
     terapistTagline:
       "PIN korumalı, sunucu doğrulamalı klinik kaynak ve form bağlantıları",
@@ -1120,7 +1121,7 @@ export const SEO_PAGES: SeoPageData[] = [
         competitorValue: "Herkese açık URL",
       },
       {
-        label: "Süreli Etkinlik Bağlantılari",
+        label: "Süreli Etkinlik Bağlantıları",
         terapistValue: "Otomatik Gizlenen Tarihli Link",
         competitorValue: "Manuel silme gerekir",
       },
@@ -1142,7 +1143,7 @@ export const SEO_PAGES: SeoPageData[] = [
       {
         feature: "Şifreli Erişim (Link Lock)",
         terapistCo:
-          "Şifre doğrulanmadan hedef form URL'si tarayıcıya gönderilmez; tam gizlilik sağlar",
+          "Şifre doğrulanmadan hedef form URL'si tarayıcıya gönderilmez",
         competitor: "Bağlantıyı bilen herkes forma veya ölçeğe erişebilir",
         terapistHighlight: true,
       },
@@ -1217,7 +1218,7 @@ export const SEO_PAGES: SeoPageData[] = [
     faqs: [
       {
         question:
-          "Şifreli bağlantılerin hedef adresi sayfa kaynak kodunda görünür mü?",
+          "Şifreli bağlantıların hedef adresi sayfa kaynak kodunda görünür mü?",
         answer:
           "Hayır. Şifreli bağlantıların hedef URL'si açık profil verisinde yer almaz; yalnızca danışan doğru şifreyi girdiğinde sunucu tarafından doğrulanarak açılır.",
       },
@@ -1237,7 +1238,7 @@ export const SEO_PAGES: SeoPageData[] = [
     footerLabel: "Klinik QR masa kartı ve dijital kartvizit",
     eyebrow: "KLİNİK ÇÖZÜM · DİNAMİK QR MASA KARTI",
     titleDark: "Klinik QR masa kartı:",
-    titleAccent: "görüşme odanızdan dijital profilinize anında geçiş.",
+    titleAccent: "görüşme odanızdan profilinize kolay erişim.",
     metaTitle:
       "Psikologlar İçin QR masa kartı ve Dijital Kartvizit | Terapist.co",
     metaDescription:
@@ -1308,7 +1309,7 @@ export const SEO_PAGES: SeoPageData[] = [
     pillarsEyebrow: "FİZİKSEL VE DİJİTAL BÜTÜNLÜK",
     pillarsTitle: "Görüşme odanızda şık ve işlevsel bir dokunuş.",
     pillarsSubtitle:
-      "Seans sonunda form bağlantısı göndermek veya bir sonraki randevuyu planlamak saniyeler sürer.",
+      "Danışanlarınız seans sonunda form bağlantılarını ve randevu bilgilerini profilinizde bulabilir.",
     pillars: [
       {
         badge: "MASA KARTI (PNG VE SVG)",
@@ -1377,7 +1378,7 @@ export const SEO_PAGES: SeoPageData[] = [
       "Terapistler Arası Meslektaş Ağı ve Etik Danışan Yönlendirme | Terapist.co",
     metaDescription:
       "Klinik psikologlar arasında karşılıklı onaylı mesleki bağlar, süpervizyon ilişkisi gösterimi ve terapist.co/r/... ile etik danışan yönlendirme ağı.",
-    lead: "Ruh sağlığı alanında güven, uzmanın içinde bulunduğu mesleki toplulukla güçlenir. Birlikte çalıştığınız, aynı eğitimden geçtiğiniz veya aynı süpervizyon grubunda yer aldığınız doğrulanmış meslektaşlarınızla bağlarınızı görünür kılın; kendi çalışma alanınız dışındaki talepleri etik biçimde yönlendirin.",
+    lead: "Birlikte çalıştığınız, aynı eğitimden geçtiğiniz veya aynı süpervizyon grubunda yer aldığınız meslektaşlarınızla bağlarınızı profilinizde gösterebilirsiniz. Çalışma alanınız dışındaki taleplerde danışanları uygun bir uzmana yönlendirebilirsiniz.",
     competitorName: "Kayıtsız Sözlü Yönlendirme",
     terapistTagline:
       "Karşılıklı onaylı mesleki bağlar ve terapist.co/r/... yönlendirme protokolü",
@@ -1449,7 +1450,7 @@ export const SEO_PAGES: SeoPageData[] = [
         badge: "DOĞRULANMIŞ BAĞLAR",
         title: "Süpervizyon, eğitim ve birlikte çalışma bağlamı",
         description:
-          "Meslektaşlarınızla olan profesyonel ilişkinizi kontrollü bir katalog üzerinden tanımlayın; karşılıklı onay sonrası her iki profilde de güven sinyali olarak görünsün.",
+          "Meslektaşlarınızla ilişkinizi tanımlayın. Karşılıklı onayın ardından bu bağ her iki profilde de görünür.",
       },
       {
         badge: "ETİK YÖNLENDİRME",
@@ -1494,7 +1495,7 @@ export const SEO_PAGES: SeoPageData[] = [
       {
         question: "Meslektaş önerileri profil sıralamasını etkiler mi?",
         answer:
-          "Hayır. Terapist.co'da öneri ve bağlantılar kesinlikle bir kalite puanına veya üst sıraya çıkma algoritmasına dönüştürülmez; yalnızca danışana şeffaf bağlam sunar.",
+          "Hayır. Terapist.co'da meslektaş önerileri kalite puanına veya profil sıralamasına dönüştürülmez. Danışanlar bu bağlantıların mesleki bağlamını görebilir.",
       },
     ],
   },
@@ -1515,7 +1516,7 @@ export const SEO_PAGES: SeoPageData[] = [
       "Klinik Psikologlar İçin Dijital Kimlik ve SEO Rehberi | Terapist.co",
     metaDescription:
       "Klinik psikologlar ve psikoterapistler Google ve sosyal medyada etik sınırları koruyarak nasıl görünür olur? Doğrulanmış dijital profil ve SEO rehberi.",
-    lead: "Bir danışan adınızı Google'da arattığında veya Instagram profilinize girdiğinde karşılaştığı dijital vitrin, terapötik ittifakın ilk adımıdır. Reklam diline kaçmadan, mesleki etik çerçevesinde güçlü ve anlaşılır bir dijital kimlik kurmanın yol haritası.",
+    lead: "Danışanlar sizi Google'da aradığında veya Instagram profilinize baktığında eğitim ve çalışma alanlarınız hakkında açık bilgi görmek ister. Bu rehber, mesleki sınırları koruyarak anlaşılır bir dijital profil hazırlamanıza yardımcı olur.",
     competitorName: "Dağınık Dijital Varlık",
     terapistTagline:
       "Kanonik URL, Schema.org/Person verisi ve doğrulanmış uzman profili",
@@ -1579,7 +1580,7 @@ export const SEO_PAGES: SeoPageData[] = [
         badge: "01 · TEKİL ADRES",
         title: "İsminizle birebir eşleşen kalıcı bir URL kullanın",
         description:
-          "terapist.co/adinizsoyadiniz biçimindeki temiz bir URL, hem danışanların aklında kalır hem de Google'da isminiz arandığında güçlü bir otorite sinyali üretir.",
+          "terapist.co/adinizsoyadiniz biçimindeki kısa bir adres, danışanların profilinizi bulmasını ve adresinizi hatırlamasını kolaylaştırır.",
       },
       {
         badge: "02 · ŞEFFAF ÇERÇEVE",
@@ -1640,7 +1641,7 @@ export const SEO_PAGES: SeoPageData[] = [
       "BDT ve Şema Terapistleri İçin Dijital Profil ve Şifreli Formlar | Terapist.co",
     metaDescription:
       "Bilişsel davranışçı terapi (BDT) ve Şema Terapi uzmanları için şifreli ölçek paylaşımı, psikoeğitim materyalleri, sesli yaşantısal egzersizler ve randevu yönetimi.",
-    lead: "Bilişsel davranışçı terapi ve Şema Terapi, seanslar arası ev ödevleri, düşünce kayıt formları, mod çalışma kâğıtları ve psikoeğitim okumalarıyla yapılandırılmış ekollerdir. Terapist.co, bu materyalleri danışanlarınızla en güvenli ve düzenli biçimde paylaşmanız için tasarlandı.",
+    lead: "Bilişsel davranışçı terapi ve Şema Terapi çalışmalarında ev ödevleri, düşünce kayıtları, çalışma kâğıtları ve psikoeğitim kaynakları kullanılabilir. Terapist.co, bu materyalleri danışanlarınızla düzenli ve şifreli bağlantılar üzerinden paylaşmanıza yardımcı olur.",
     competitorName: "Dağınık e-posta ve Mesaj Ekleri",
     terapistTagline:
       "PIN kilitli ölçekler, gömülü sesli egzersizler ve ekol rozetleri",
@@ -1696,7 +1697,7 @@ export const SEO_PAGES: SeoPageData[] = [
       },
     ],
     pillarsEyebrow: "YAPILANDIRILMIŞ TERAPİ",
-    pillarsTitle: "Ekolünüzün tüm araçları tek bir dijital merkezde.",
+    pillarsTitle: "Formlarınızı ve kaynaklarınızı profilinizde düzenleyin.",
     pillarsSubtitle:
       "Danışanlarınız seans aralarında ihtiyaç duydukları tüm form ve egzersizlere profilinizden ulaşsın.",
     pillars: [
@@ -1735,7 +1736,7 @@ export const SEO_PAGES: SeoPageData[] = [
       {
         number: "03",
         title: "QR masa kartınızla seans içi geçişi hızlandırın",
-        text: "Danışanlarınız seans sonunda QR kartınızı okutarak ödev ve formlarına anında ulaşsın.",
+        text: "Danışanlarınız seans sonunda QR kartınızı okutarak ödev ve formlarına ulaşabilir.",
       },
     ],
     faqs: [

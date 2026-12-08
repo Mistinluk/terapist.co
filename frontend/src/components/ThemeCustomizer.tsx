@@ -60,7 +60,7 @@ export const DESIGN_STYLES: DesignStyleOption[] = [
   {
     id: "editoryal_serif",
     label: "Editoryal Klinik",
-    tagline: "Akademik · Prestijli",
+    tagline: "Akademik · Sade",
     desc: "Klasik serif başlıklar, sıcak fildişi kâğıt zemini ve çerçeveli düğmeler.",
     defaults: {
       tema_stili: "gece",
@@ -414,9 +414,8 @@ export function ThemeCustomizer({
                 <h3>1. Hazır tasarım tarzı (tek tıkla uygula)</h3>
               </div>
               <p className="muted">
-                Terapist.co site bütünlüğünü koruyarak profilinize karakter
-                katan 4 temel tasarım tarzından birini seçin; aşağıdaki tüm
-                detayları dilediğinizce özelleştirebilirsiniz.
+                Profiliniz için 4 tasarım tarzından birini seçin. Renkleri ve
+                diğer görünüm ayarlarını aşağıdan değiştirebilirsiniz.
               </p>
 
               <div className="design-style-grid">

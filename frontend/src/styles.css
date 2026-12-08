@@ -126,13 +126,6 @@ button {
   padding: 0 36px 76px;
   margin: auto;
 }
-.dev-banner {
-  text-align: center;
-  background: #ede8d9;
-  color: #5d5b49;
-  font-size: 11px;
-  padding: 8px 16px;
-}
 .site-header {
   border-bottom: 1px solid var(--line);
   background: #fffefa;
@@ -2381,14 +2374,6 @@ th {
 
 /* Swiss International visual system layer.
    Keeps the existing page structure intact while replacing the surface language. */
-.dev-banner {
-  background: #000;
-  color: #f0eee9;
-  border-bottom: 2px solid #000;
-  font-weight: 800;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-}
 .site-header {
   background: var(--swiss-background);
   border-bottom: 4px solid #000;
@@ -14143,11 +14128,6 @@ body:has(.bento-profile) {
   background: #f5f7fc;
 }
 
-.dev-banner {
-  position: relative;
-  z-index: 70;
-}
-
 .container.is-profile-canvas,
 .container:has(> .bento-profile) {
   max-width: none;
@@ -16342,12 +16322,6 @@ body:has(.bento-profile) {
   .container:has(> .bento-profile) > .bento-profile {
     padding: 0;
   }
-  .dev-banner {
-    padding: 8px 14px;
-    font-size: 10px;
-    letter-spacing: 0.08em;
-    line-height: 1.45;
-  }
 
   /* Mobil Üst Menü & Bildirim Çekmecesi */
   .site-header {
@@ -18353,15 +18327,29 @@ body:has(.bento-profile) {
 
 .ft-explorer-workspace {
   display: grid;
-  grid-template-columns: minmax(280px, 0.37fr) minmax(0, 0.63fr);
+  grid-template-columns: minmax(0, 1fr);
   gap: 18px;
-  align-items: stretch;
 }
 
 .ft-explorer-nav-grid {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: repeat(12, minmax(0, 1fr));
   gap: 12px;
+}
+
+.ft-explorer-nav-grid .ft-selector-card:nth-child(6n + 1),
+.ft-explorer-nav-grid .ft-selector-card:nth-child(6n + 6) {
+  grid-column: span 5;
+}
+
+.ft-explorer-nav-grid .ft-selector-card:nth-child(6n + 2),
+.ft-explorer-nav-grid .ft-selector-card:nth-child(6n + 5) {
+  grid-column: span 4;
+}
+
+.ft-explorer-nav-grid .ft-selector-card:nth-child(6n + 3),
+.ft-explorer-nav-grid .ft-selector-card:nth-child(6n + 4) {
+  grid-column: span 3;
 }
 
 .ft-selector-card {
@@ -18371,6 +18359,7 @@ body:has(.bento-profile) {
   justify-content: space-between;
   gap: 10px;
   min-width: 0;
+  min-height: 148px;
   padding: 16px;
   border-radius: 20px;
   background: rgba(255, 255, 255, 0.92);
@@ -18474,6 +18463,8 @@ body:has(.bento-profile) {
 }
 
 .ft-explorer-stage-card {
+  min-width: 0;
+  scroll-margin-top: 110px;
   border-radius: 26px;
   padding: clamp(20px, 2.4vw, 28px);
   background: #ffffff;
@@ -18484,6 +18475,12 @@ body:has(.bento-profile) {
   gap: 22px;
   align-items: center;
   animation: ftStageFade 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.ft-explorer-stage-copy,
+.ft-explorer-stage-demo .ft-demo-card,
+.ft-explorer-stage-demo .ft-demo-identity-meta {
+  min-width: 0;
 }
 
 .ft-explorer-stage-copy h3 {
@@ -18518,23 +18515,31 @@ body:has(.bento-profile) {
   background: #fbfdff;
 }
 
-@media (max-width: 1120px) {
-  .ft-explorer-workspace {
-    grid-template-columns: minmax(0, 1fr);
-  }
-
-  .ft-explorer-nav-grid {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
+.ft-explorer-stage-demo {
+  min-width: 0;
 }
 
-@media (max-width: 860px) {
+@media (max-width: 1080px) {
+  .ft-explorer-nav-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .ft-explorer-nav-grid .ft-selector-card:nth-child(n) {
+    grid-column: auto;
+  }
+
   .ft-explorer-stage-card {
     grid-template-columns: minmax(0, 1fr);
   }
+}
 
+@media (max-width: 540px) {
   .ft-explorer-nav-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .ft-selector-card {
+    min-height: 0;
   }
 }
 
