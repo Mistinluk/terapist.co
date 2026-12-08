@@ -126,6 +126,13 @@ button {
   padding: 0 36px 76px;
   margin: auto;
 }
+.dev-banner {
+  text-align: center;
+  background: #ede8d9;
+  color: #5d5b49;
+  font-size: 11px;
+  padding: 8px 16px;
+}
 .site-header {
   border-bottom: 1px solid var(--line);
   background: #fffefa;
@@ -2374,6 +2381,14 @@ th {
 
 /* Swiss International visual system layer.
    Keeps the existing page structure intact while replacing the surface language. */
+.dev-banner {
+  background: #000;
+  color: #f0eee9;
+  border-bottom: 2px solid #000;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
 .site-header {
   background: var(--swiss-background);
   border-bottom: 4px solid #000;
@@ -14128,6 +14143,11 @@ body:has(.bento-profile) {
   background: #f5f7fc;
 }
 
+.dev-banner {
+  position: relative;
+  z-index: 70;
+}
+
 .container.is-profile-canvas,
 .container:has(> .bento-profile) {
   max-width: none;
@@ -16321,6 +16341,13 @@ body:has(.bento-profile) {
   }
   .container:has(> .bento-profile) > .bento-profile {
     padding: 0;
+  }
+
+  .dev-banner {
+    padding: 8px 14px;
+    font-size: 10px;
+    letter-spacing: 0.08em;
+    line-height: 1.45;
   }
 
   /* Mobil Üst Menü & Bildirim Çekmecesi */

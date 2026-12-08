@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import {
   ArrowRight,
@@ -212,6 +212,7 @@ export function Features() {
 
   const [activeFeatureId, setActiveFeatureId] =
     useState<string>("kisisel-adres");
+  const featurePanel = useRef<HTMLDivElement>(null);
   const [selectedTheme, setSelectedTheme] = useState<StudioThemeId>("modern");
   const [waitlistSimMode, setWaitlistSimMode] = useState<"musait" | "dolu">(
     "musait",
@@ -683,6 +684,8 @@ export function Features() {
             id="ft-explorer-stage-panel"
             role="tabpanel"
             aria-labelledby={activeFeature.id}
+            ref={featurePanel}
+            tabIndex={-1}
             key={activeFeature.id}
             className="ft-explorer-stage-card"
           >
@@ -743,11 +746,16 @@ export function Features() {
                   aria-selected={isActive}
                   aria-controls="ft-explorer-stage-panel"
                   className={`ft-selector-card${isActive ? " is-active" : ""}`}
-                  onClick={() => {
+                  onClick={(event) => {
+                    const keyboardActivation = event.detail === 0;
                     setActiveFeatureId(sec.id);
-                    document
-                      .getElementById("ft-explorer-stage-panel")
-                      ?.scrollIntoView({ behavior: "auto", block: "start" });
+                    window.requestAnimationFrame(() => {
+                      const panel = featurePanel.current;
+                      if (keyboardActivation) {
+                        panel?.focus({ preventScroll: true });
+                      }
+                      panel?.scrollIntoView({ block: "start" });
+                    });
                   }}
                 >
                   <div className="ft-selector-top">

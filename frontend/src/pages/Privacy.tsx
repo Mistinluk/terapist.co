@@ -21,6 +21,12 @@ export function Privacy() {
       {data && (
         <article className="form-section">
           <h2>Aydınlatma metni</h2>
+          {data.gelistirme && (
+            <p className="notice">
+              Bu bir geliştirme taslağıdır. Gerçek danışan verisiyle kullanıma
+              açık değildir.
+            </p>
+          )}
           <p className="biography">{data.metin}</p>
           {data.veri_sorumlusu && <p>Veri sorumlusu: {data.veri_sorumlusu}</p>}
           <p className="muted small">Metin sürümü: {data.surum}</p>
