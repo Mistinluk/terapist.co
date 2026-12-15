@@ -390,7 +390,7 @@ describe("Linktree Pro & Mikro-Site bilesenleri", () => {
     const customizerHtml = renderToStaticMarkup(
       <MemoryRouter>
         <ThemeCustomizer
-          profile={sampleTherapist}
+          profile={{ ...sampleTherapist, unvan: "" }}
           initialTheme={{
             bekleme_listesi_acik: true,
             tasarim_tarzi: "klinik_modern",
@@ -409,6 +409,7 @@ describe("Linktree Pro & Mikro-Site bilesenleri", () => {
       </MemoryRouter>,
     );
     expect(customizerHtml).toContain("/selin-kaya?utm_source=qr");
+    expect(customizerHtml).not.toContain("Klinik Psikolog");
     expect(customizerHtml).toContain("Arka plan görseli");
     expect(customizerHtml).toContain('id="theme-bg-image-url"');
     expect(customizerHtml).toContain("Sakin Kıyı");

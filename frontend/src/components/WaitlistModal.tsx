@@ -145,7 +145,7 @@ export function WaitlistModal({
                   name="email"
                   type="email"
                   autoComplete="email"
-                  placeholder="ornek@eposta.com"
+                  placeholder="E-posta adresiniz"
                 />
               </label>
             </div>

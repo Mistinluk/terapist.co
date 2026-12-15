@@ -57,6 +57,7 @@ describe("Özel bağlantıların ölçümden dışlanması", () => {
     "/r/SENTINEL",
     "/panel/onizleme",
     "/yonetim",
+    "/yonetim/davet#SENTINEL",
     "/%64avet/SENTINEL",
     "/r%2FSENTINEL",
     "/x/../davet/SENTINEL",

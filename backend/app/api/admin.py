@@ -98,6 +98,8 @@ def onayla(uzman_id: str, body: OnayGirdi, user: Yonetici, db: Db):
     profile = db.get(Uzman, uzman_id)
     if not profile or profile.arsivli:
         raise HTTPException(404, "Uzman bulunamadı.")
+    if profile.kullanici_id == user.id:
+        raise HTTPException(403, "Kendi profilinizi onaylayamazsınız.")
     was_approved = bool(profile.onayli)
     profile.onayli = body.onayli
     verification = db.scalar(
@@ -198,6 +200,10 @@ def duzenle(uzman_id: str, body: ProfilGirdi, user: Yonetici, db: Db):
     profile = db.get(Uzman, uzman_id, with_for_update=True)
     if not profile or profile.arsivli:
         raise HTTPException(404, "Uzman bulunamadı.")
+    if profile.kullanici_id == user.id:
+        raise HTTPException(
+            403, "Kendi profilinizi çalışma alanında düzenleyin."
+        )
     for key, value in body.guncelleme_alanlari().items():
         setattr(profile, key, value)
     denetle(db, "uzman.duzenle", user.id, uzman_id)
@@ -210,6 +216,9 @@ def arsivle(uzman_id: str, user: Yonetici, db: Db):
     profile = db.get(Uzman, uzman_id, with_for_update=True)
     if not profile:
         raise HTTPException(404, "Uzman bulunamadı.")
+    account = db.get(Kullanici, profile.kullanici_id, with_for_update=True)
+    if account.ek_yonetici:
+        raise HTTPException(409, "Önce yönetici erişimini kaldırın.")
     active = db.scalar(
         select(func.count())
         .select_from(Randevu)
@@ -232,7 +241,7 @@ def arsivle(uzman_id: str, user: Yonetici, db: Db):
         verification.durum = "rejected"
         verification.incelenme = int(time.time())
         verification.inceleyen_kullanici_id = user.id
-    db.get(Kullanici, profile.kullanici_id).aktif = False
+    account.aktif = False
     db.execute(
         delete(Oturum).where(Oturum.kullanici_id == profile.kullanici_id)
     )

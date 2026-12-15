@@ -171,9 +171,18 @@ DogrulanmisUzman = Annotated[Uzman, Depends(dogrulanmis_uzman_bul)]
 
 
 def yonetici_bul(user: AktifKullanici) -> Kullanici:
-    if user.rol != "yonetici":
+    if not user.yonetici_erisimi:
         raise HTTPException(403, "Bu işlem için yetkiniz bulunmuyor.")
     return user
 
 
 Yonetici = Annotated[Kullanici, Depends(yonetici_bul)]
+
+
+def yonetim_sahibi_bul(user: Yonetici) -> Kullanici:
+    if not user.yetki_yonetebilir:
+        raise HTTPException(403, "Yönetici erişimini yalnızca sahip yönetir.")
+    return user
+
+
+YonetimSahibi = Annotated[Kullanici, Depends(yonetim_sahibi_bul)]

@@ -18,7 +18,11 @@ import {
   UserRoundCheck,
   UsersRound,
 } from "lucide-react";
-import { slugifyTurkishName } from "../components/UsernameField";
+import {
+  applicationPath,
+  slugifyTurkishName,
+  USERNAME_PLACEHOLDER,
+} from "../components/UsernameField";
 import {
   DEFAULT_DESCRIPTION,
   DEFAULT_TITLE,
@@ -56,13 +60,6 @@ export const HERO_ROTATING_ROLES = [
   "Klinik Psikolog",
   "Psikolojik Danışman",
   "Çift & Aile Terapisti",
-];
-
-const PLACEHOLDER_SLUGS = [
-  "ardaekintuncay",
-  "elifkaya",
-  "zeynepdemir",
-  "denizyaln",
 ];
 
 type StaticSphereDot = {
@@ -185,8 +182,7 @@ const FAQ_ITEMS: {
   },
   {
     id: "adres-ve-tasarim-studyo",
-    question:
-      "Özel profil adresimi (terapist.co/ardaekintuncay gibi) ve tasarımımı nasıl özelleştiririm?",
+    question: "Profil adresimi ve sayfa tasarımımı nasıl özelleştiririm?",
     answer:
       "Ana sayfadaki kutuya adınızı yazıp kullanıcı adınızı doğrudan belirleyebilir ve 4 adımlı başvuru sihirbazıyla profilinizi oluşturabilirsiniz. Onay sonrasında Çalışma Alanım › Görünüm ve QR kodu sekmesinden 4 tasarım tarzı (Klinik Modern, Editoryal Klinik, Doğal sakinlik, Yumuşak cam), 8 renk paleti veya özel HEX renk kodu, 6 düğme şekli, 4 yazı tipi ve arka plan seçebilir; yetkiniz dâhilinde marka gizleme (White-Label) özelliğiyle Terapist.co logosunu gizleyebilirsiniz.",
   },
@@ -426,7 +422,6 @@ export function Home() {
   const scrollAnimRef = useRef<number | null>(null);
   const highlightTimerRef = useRef<number | null>(null);
   const [heroInput, setHeroInput] = useState("");
-  const [showcaseIdx, setShowcaseIdx] = useState(0);
   const [roleIdx, setRoleIdx] = useState(0);
   const [rolePaused, setRolePaused] = useState(false);
   const [heroHighlighted, setHeroHighlighted] = useState(false);
@@ -505,14 +500,6 @@ export function Home() {
   }
 
   useEffect(() => {
-    if (heroInput.trim()) return;
-    const timer = window.setInterval(() => {
-      setShowcaseIdx((prev) => (prev + 1) % PLACEHOLDER_SLUGS.length);
-    }, 3600);
-    return () => window.clearInterval(timer);
-  }, [heroInput]);
-
-  useEffect(() => {
     if (rolePaused) return;
     const reducedMotion =
       typeof window.matchMedia === "function" &&
@@ -525,7 +512,6 @@ export function Home() {
     return () => window.clearInterval(timer);
   }, [rolePaused]);
 
-  const activePlaceholder = PLACEHOLDER_SLUGS[showcaseIdx];
   const activeRole = HERO_ROTATING_ROLES[roleIdx];
 
   return (
@@ -569,11 +555,7 @@ export function Home() {
             className={`lt-hero-claim-form${heroHighlighted ? " is-highlighted" : ""}`}
             onSubmit={(e) => {
               e.preventDefault();
-              navigate(
-                customSlug.length >= 3
-                  ? `/basvuru?kullanici_adi=${encodeURIComponent(customSlug)}`
-                  : `/basvuru?kullanici_adi=${encodeURIComponent(activePlaceholder)}`,
-              );
+              navigate(applicationPath(heroInput));
             }}
           >
             <label className="lt-claim-input-pill" htmlFor="hero-claim-input">
@@ -584,7 +566,7 @@ export function Home() {
                 type="text"
                 value={heroInput}
                 onChange={(e) => setHeroInput(e.target.value)}
-                placeholder={activePlaceholder}
+                placeholder={USERNAME_PLACEHOLDER}
                 maxLength={45}
                 aria-label="Adınızı yazarak terapist.co profil adresinizi deneyin"
               />

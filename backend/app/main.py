@@ -7,6 +7,7 @@ yetkisi/CSRF denetimi ayrıca security.py bağımlılıklarında uygulanır.
 """
 
 import re
+from contextlib import asynccontextmanager
 
 from fastapi import FastAPI, Request
 from fastapi.exceptions import RequestValidationError
@@ -17,6 +18,7 @@ from starlette.middleware.trustedhost import TrustedHostMiddleware
 
 from app.api import (
     admin,
+    admin_access,
     analytics,
     appointments,
     auth,
@@ -39,16 +41,26 @@ from app.api import (
     themes,
     waitlist,
 )
-from app.config import get_settings
+from app.config import URETIM_HOSTLARI, get_settings
 from app.db import engine
 from app.models import Uzman
+from app.ornek_profiller import uretim_verisini_dogrula
 from app.randevu_takvim import takvim_yasam_dongusu
 from app.schemas import RESERVED_USERNAMES
+
+
+@asynccontextmanager
+async def yasam_dongusu(app: FastAPI):
+    """Üretim verisini isteklerden ve takvim kuyruğundan önce denetle."""
+    uretim_verisini_dogrula(engine)
+    async with takvim_yasam_dongusu(app):
+        yield
+
 
 settings = get_settings()
 # Geliştirmede sözleşme JSON'u kullanılabilir; üretimde yayınlanmaz.
 app = FastAPI(
-    lifespan=takvim_yasam_dongusu,
+    lifespan=yasam_dongusu,
     title="Terapist.co API",
     version="0.1.0",
     description="Türkçe uzman dizini ve güvenli randevu talepleri.",
@@ -68,6 +80,11 @@ async def istegi_dogrula(request: Request) -> JSONResponse | None:
     Content-Length başlığına güvenilmez. Başarısızlıkta erken HTTP yanıtı,
     başarıda sonraki katmana geçmek için None döner. Kimlik kontrolü yapmaz.
     """
+    host = (request.url.hostname or "").rstrip(".")
+    if settings.ortam != "uretim" and host in URETIM_HOSTLARI:
+        return JSONResponse(
+            {"detail": "Üretim ortamı hazır değil."}, status_code=503
+        )
     if request.method not in {"GET", "HEAD", "OPTIONS"}:
         google_webhook = (
             request.method == "POST"
@@ -275,6 +292,7 @@ app.include_router(badges.router)
 
 for router in [
     auth.router,
+    admin_access.router,
     badges.api_router,
     profiles.router,
     matching.router,

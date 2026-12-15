@@ -6,8 +6,8 @@ import { usePageMetadata } from "../lib/seoMetadata";
 
 export function Login() {
   usePageMetadata({
-    title: "Uzman Girişi | terapist.co",
-    description: "Doğrulanmış terapist çalışma alanına giriş yapın.",
+    title: "Hesaba giriş | terapist.co",
+    description: "Uzman veya yönetici hesabınıza giriş yapın.",
     path: "/giris",
     robots: "noindex, nofollow",
   });
@@ -38,9 +38,9 @@ export function Login() {
       <span className="auth-icon">
         <LockKeyhole />
       </span>
-      <span className="eyebrow">UZMAN ÇALIŞMA ALANI</span>
+      <span className="eyebrow">HESABA GİRİŞ</span>
       <h1>Hoş geldiniz.</h1>
-      <p className="muted">Profilinizi ve randevu taleplerinizi yönetin.</p>
+      <p className="muted">Uzman veya yönetici hesabınızla giriş yapın.</p>
       <form onSubmit={submit}>
         <label className="field">
           E-posta adresi
@@ -89,7 +89,8 @@ export function Login() {
         </button>
       </form>
       <p className="auth-bottom">
-        Henüz hesabınız yok mu? <Link to="/basvuru">Başvurun</Link>
+        Uzman olarak katılmak mı istiyorsunuz?{" "}
+        <Link to="/basvuru">Başvurun</Link>
       </p>
       <p className="muted small">
         Parolanızı veya doğrulama uygulamanızı kaybettiyseniz hesabınızı açan

@@ -17,6 +17,7 @@ import pyotp
 from pydantic import EmailStr, TypeAdapter
 from sqlalchemy import delete, func, or_, select
 
+from app.admin_access import sahipligi_degistir, yetki_al, yetki_ver
 from app.config import get_settings
 from app.db import SessionLocal
 from app.models import (
@@ -32,14 +33,20 @@ from app.models import (
     baglanti_cifti,
 )
 from app.ornek_adresler import adresleri_tamamla, ornek_adres
-from app.ornek_profiller import DEMO_BIYOGRAFI, ornek_dogrulamalarini_tamamla
+from app.ornek_profiller import (
+    DEMO_BIYOGRAFI,
+    TAM_PROFIL_ADRESI,
+    TAM_PROFIL_EPOSTA,
+    TAM_PROFIL_ONAY_NOTU,
+    ornek_dogrulamalarini_tamamla,
+)
 from app.security import denetle, parolalar, sifrele
 
 if sys.stdout.encoding and sys.stdout.encoding.lower() != "utf-8":
     sys.stdout.reconfigure(encoding="utf-8")
 
 
-def hesap(email: str, rol: str, kurtar: bool) -> None:
+def hesap(email: str, rol: str, kurtar: bool, *, sahip: bool = False) -> None:
     """Hesabı oluşturur veya mevcut hesabın giriş sırlarını yeniler.
 
     E-posta normalize edilir; parola gizli ve iki kez sorulur. Kurtarma
@@ -72,12 +79,40 @@ def hesap(email: str, rol: str, kurtar: bool) -> None:
         # Yeni kullanıcı kimliği, oturum iptali/denetim için gerekir.
         # flush henüz kalıcılaştırmaz; hata olursa tüm işlem geri alınır.
         db.flush()
-        db.execute(delete(Oturum).where(Oturum.kullanici_id == user.id))
+        if sahip and not kurtar:
+            sahipligi_degistir(db, user, True)
+        else:
+            db.execute(delete(Oturum).where(Oturum.kullanici_id == user.id))
         denetle(db, "hesap.kurtar" if kurtar else "hesap.olustur", user.id)
         db.commit()
     print("Doğrulama uygulamasına şu anahtarı ekleyin (gizli tutun):")
     print(secret)
     print("Hesap: " + email)
+
+
+YETKI_KOMUTLARI = ("sahip-yap", "sahipligi-al", "yetki-ver", "yetki-al")
+
+
+def yetki_degistir(email: str, komut: str) -> None:
+    email = str(TypeAdapter(EmailStr).validate_python(email)).lower()
+    with SessionLocal.begin() as db:
+        user = db.scalar(
+            select(Kullanici).where(Kullanici.email == email).with_for_update()
+        )
+        if not user:
+            raise SystemExit("Hesap bulunamadı.")
+        try:
+            if komut in ("sahip-yap", "sahipligi-al"):
+                sahipligi_degistir(db, user, komut == "sahip-yap")
+            elif komut == "yetki-ver":
+                yetki_ver(db, user)
+            elif komut == "yetki-al":
+                yetki_al(db, user)
+            else:
+                raise ValueError("Geçersiz yetki komutu.")
+        except ValueError as exc:
+            raise SystemExit(str(exc)) from None
+    print("Erişim güncellendi. Hesabın mevcut oturumları kapatıldı.")
 
 
 def demo() -> None:
@@ -197,7 +232,7 @@ def tam_profil() -> None:
     """
     if get_settings().ortam == "uretim":
         raise SystemExit("Üretimde örnek veri oluşturulamaz.")
-    slug = "uzm-psk-deniz-yalin-demo"
+    slug = TAM_PROFIL_ADRESI
     now = int(time.time())
     with SessionLocal() as db:
         profile = db.scalar(select(Uzman).where(Uzman.kullanici_adi == slug))
@@ -205,7 +240,7 @@ def tam_profil() -> None:
             user = db.get(Kullanici, profile.kullanici_id)
         else:
             user = Kullanici(
-                email="deniz.yalin.demo@example.com",
+                email=TAM_PROFIL_EPOSTA,
                 aktif=False,
                 parola_ozeti=parolalar.hash(secrets.token_urlsafe(32)),
             )
@@ -299,7 +334,7 @@ def tam_profil() -> None:
             db.add(verification)
         verification.durum = "verified"
         verification.incelenme = now
-        verification.notlar = "Yalnız geliştirme ortamı için kurgusal profil."
+        verification.notlar = TAM_PROFIL_ONAY_NOTU
 
         founder = db.scalar(
             select(KurucuUye).where(KurucuUye.uzman_id == profile.id)
@@ -467,10 +502,24 @@ def main() -> None:
     parser = argparse.ArgumentParser(description="Terapist.co hesap yönetimi")
     parser.add_argument(
         "komut",
-        choices=["yonetici", "kurtar", "demo", "tam-profil", "adresler"],
+        choices=[
+            "yonetici",
+            "kurtar",
+            *YETKI_KOMUTLARI,
+            "demo",
+            "tam-profil",
+            "adresler",
+        ],
     )
     parser.add_argument("--email")
+    parser.add_argument(
+        "--sahip",
+        action="store_true",
+        help="Yeni yöneticiye yetki yönetimi de ver.",
+    )
     args = parser.parse_args()
+    if args.sahip and args.komut != "yonetici":
+        parser.error("--sahip yalnızca yeni yönetici oluştururken kullanılır.")
     if args.komut == "demo":
         demo()
     elif args.komut == "tam-profil":
@@ -481,8 +530,10 @@ def main() -> None:
             if count:
                 denetle(db, "demo.adresleri_tamamla")
         print(f"Açık örnek adresi tamamlanan profil: {count}")
+    elif args.email and args.komut in YETKI_KOMUTLARI:
+        yetki_degistir(args.email, args.komut)
     elif args.email:
-        hesap(args.email, "yonetici", args.komut == "kurtar")
+        hesap(args.email, "yonetici", args.komut == "kurtar", sahip=args.sahip)
     else:
         parser.error("--email gereklidir.")
 

@@ -907,7 +907,7 @@ export function ThemeCustomizer({
                           />
                         )}
                       </div>
-                      <small>{profile.unvan || "Klinik Psikolog"}</small>
+                      {profile.unvan && <small>{profile.unvan}</small>}
                       {profile.ekoller.length > 0 && (
                         <div className="microsite-preview-chips">
                           {profile.ekoller.slice(0, 2).map((ekol) => (
@@ -919,7 +919,7 @@ export function ThemeCustomizer({
                     <div className="microsite-preview-buttons">
                       <span className="microsite-btn-primary">Randevu al</span>
                       <span className="microsite-btn-secondary">
-                        BDT Formu (Şifreli)
+                        Şifreli form
                       </span>
                       {waitlistOpen && (
                         <span className="microsite-btn-secondary">

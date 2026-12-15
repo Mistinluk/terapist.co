@@ -1099,7 +1099,9 @@ export function Profile() {
                                 />
                               </strong>
                               <span>
-                                {peer.unvan || "Klinik Psikolog"} · {peer.sehir}
+                                {[peer.unvan, peer.sehir]
+                                  .filter(Boolean)
+                                  .join(" · ")}
                               </span>
                               {peer.uzmanlik && (
                                 <span className="endorsed-peer-tag">

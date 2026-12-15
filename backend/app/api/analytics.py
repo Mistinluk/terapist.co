@@ -320,7 +320,7 @@ def google_analitik_geri_donus(
     if error or not code:
         return _ga_yonlendir("iptal")
     user = db.get(Kullanici, pending["kullanici_id"])
-    if not user or not user.aktif or user.rol != "yonetici":
+    if not user or not user.yonetici_erisimi:
         return _ga_yonlendir("gecersiz")
     try:
         tokens = ga_istemcisi.kod_degistir(code, pending["verifier"])

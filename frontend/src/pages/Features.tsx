@@ -17,9 +17,14 @@ import {
   ShieldCheck,
   Sparkles,
   Unlock,
+  UserRound,
   UsersRound,
 } from "lucide-react";
-import { slugifyTurkishName, UsernameField } from "../components/UsernameField";
+import {
+  applicationPath,
+  USERNAME_PLACEHOLDER,
+  UsernameField,
+} from "../components/UsernameField";
 import { usePageMetadata } from "../lib/seoMetadata";
 
 export const FEATURES_META_TITLE =
@@ -219,7 +224,6 @@ export function Features() {
   );
   const [pinUnlocked, setPinUnlocked] = useState(false);
   const [bottomSlug, setBottomSlug] = useState("");
-  const [bottomAvailable, setBottomAvailable] = useState(false);
 
   usePageMetadata({
     title: FEATURES_META_TITLE,
@@ -293,29 +297,29 @@ export function Features() {
               </span>
               <div className="ft-demo-url-pill">
                 <LockKeyhole size={13} aria-hidden="true" />
-                <span>https://terapist.co/</span>
-                <strong className="ft-typing-slug">ardaekintuncay</strong>
+                <span>terapist.co/</span>
+                <strong className="ft-typing-slug">
+                  {USERNAME_PLACEHOLDER}
+                </strong>
               </div>
             </div>
             <div className="ft-demo-identity-box">
               <div className="ft-demo-avatar-ring">
-                <span className="ft-demo-avatar-initials">AT</span>
-                <span className="ft-demo-founding-tag">Kurucu #12</span>
+                <UserRound size={30} aria-hidden="true" />
               </div>
               <div className="ft-demo-identity-meta">
                 <div className="ft-demo-name-row">
-                  <strong>Uzm. Kl. Psk. Arda Ekin Tuncay</strong>
+                  <strong>Adınız ve soyadınız</strong>
                   <span className="ft-demo-verified-pill">
                     <ShieldCheck size={13} aria-hidden="true" />
-                    Doğrulanmış
+                    Onay sonrası görünüm
                   </span>
                 </div>
-                <p>Yetişkin ve çift terapisi · İstanbul ve çevrim içi</p>
+                <p>Mesleki unvanınız · Şehriniz · Görüşme şekliniz</p>
                 <div className="ft-demo-role-chips">
-                  <span>Psikolog</span>
-                  <span>Terapist</span>
-                  <span>Klinik Psikolog</span>
-                  <span>Psikiyatr</span>
+                  <span>Çalışma alanlarınız</span>
+                  <span>Eğitimleriniz</span>
+                  <span>Terapi yaklaşımlarınız</span>
                 </div>
               </div>
             </div>
@@ -367,11 +371,11 @@ export function Features() {
                   <ArrowRight size={14} aria-hidden="true" />
                 </div>
                 <div className="ft-studio-mock-btn">
-                  <span>Spotify · Terapi Odasından Notlar</span>
+                  <span>Spotify · Podcast yayınınız</span>
                   <Sparkles size={14} aria-hidden="true" />
                 </div>
                 <div className="ft-studio-mock-btn">
-                  <span>YouTube · Kaygıyla baş etme videosu</span>
+                  <span>YouTube · Tanıtım videonuz</span>
                   <ExternalLink size={14} aria-hidden="true" />
                 </div>
               </div>
@@ -385,7 +389,7 @@ export function Features() {
             <div className="ft-cal-top-bar">
               <span className="ft-cal-sync-pill">
                 <CheckCircle2 size={14} aria-hidden="true" />
-                Google Takvim bağlı
+                Örnek takvim
               </span>
               <div
                 className="ft-cal-mode-toggle"
@@ -499,7 +503,7 @@ export function Features() {
           <div className="ft-demo-card ft-demo-analytics">
             <div className="ft-analytics-head">
               <div>
-                <span className="ft-analytics-eyebrow">BU AYKİ ÖZETİNİZ</span>
+                <span className="ft-analytics-eyebrow">ÖRNEK AYLIK RAPOR</span>
                 <strong>Ziyaretçiler sizi nereden buldu?</strong>
               </div>
               <span className="ft-analytics-kvkk-pill">
@@ -568,7 +572,7 @@ export function Features() {
               </div>
             </div>
             <div className="ft-network-referral-pill">
-              <code>terapist.co/r/zeynepdemir</code>
+              <code>terapist.co/r/…</code>
               <span>
                 Çalışmadığınız bir konuda danışanınızı tek bağlantıyla
                 güvendiğiniz meslektaşınıza yönlendirin.
@@ -797,30 +801,18 @@ export function Features() {
             aria-label="Profil adresini seç ve başvuruya başla"
             onSubmit={(event) => {
               event.preventDefault();
-              const slugToUse = slugifyTurkishName(bottomSlug);
-              if (bottomAvailable && slugToUse.length >= 3) {
-                navigate(
-                  `/basvuru?kullanici_adi=${encodeURIComponent(slugToUse)}`,
-                );
-              } else if (slugToUse.length >= 3) {
-                navigate(
-                  `/basvuru?kullanici_adi=${encodeURIComponent(slugToUse)}`,
-                );
-              } else {
-                navigate("/basvuru");
-              }
+              navigate(applicationPath(bottomSlug));
             }}
           >
             <UsernameField
               inputId="ozellikler-alt-kullanici-adi"
               value={bottomSlug}
               onChange={setBottomSlug}
-              onAvailabilityChange={setBottomAvailable}
             />
             <button className="button lt-pill-btn" type="submit">
               <span>
                 {bottomSlug.trim().length >= 3
-                  ? `terapist.co/${slugifyTurkishName(bottomSlug)} ile başvur`
+                  ? `terapist.co/${bottomSlug} ile başvur`
                   : "Profil adresini seç ve başvur"}
               </span>
               <ArrowRight size={18} aria-hidden="true" />

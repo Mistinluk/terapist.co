@@ -1,0 +1,33 @@
+.admin-access {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.admin-access-forms {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
+  gap: 18px;
+}
+
+.admin-access-forms form {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.admin-access-forms form > p {
+  margin: 0 0 16px;
+  flex: 1;
+}
+
+.admin-access-forms .field {
+  min-width: 0;
+}
+
+.admin-access-forms .actions + p {
+  margin: 12px 0 0;
+}
+
+.admin-access article .button {
+  flex: none;
+}

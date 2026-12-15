@@ -8,13 +8,19 @@ from cryptography.fernet import Fernet
 from pydantic import SecretStr, model_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
+URETIM_HOSTLARI = frozenset({"terapist.co", "www.terapist.co"})
+
 
 class Settings(BaseSettings):
     model_config = SettingsConfigDict(
-        env_file=".env", env_file_encoding="utf-8", extra="ignore"
+        env_file=".env",
+        env_file_encoding="utf-8",
+        extra="ignore",
+        hide_input_in_errors=True,
     )
 
     ortam: Literal["gelistirme", "test", "onizleme", "uretim"] = "gelistirme"
+    railway_git_branch: str = ""
     # Docker geliştirmede de derlenmiş React dosyalarını sunar.
     arayuz_sunumu: Literal["vite", "derleme"] = "vite"
     # Açıkça yapılandırılır; eksik ayar sessizce SQLite'a düşmez.
@@ -124,6 +130,13 @@ class Settings(BaseSettings):
 
     @model_validator(mode="after")
     def guvenligi_dogrula(self):
+        host = (urlsplit(self.uygulama_adresi).hostname or "").rstrip(".")
+        if self.ortam != "uretim" and (
+            self.railway_git_branch == "production" or host in URETIM_HOSTLARI
+        ):
+            raise ValueError(
+                "production dalı ve gerçek alan adı ORTAM=uretim gerektirir."
+            )
         Fernet(self.sifreleme_anahtari.get_secret_value().encode())
         if len(self.hiz_siniri_anahtari.get_secret_value()) < 32:
             raise ValueError(

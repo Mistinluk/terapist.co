@@ -2,6 +2,7 @@ import { renderToStaticMarkup } from "react-dom/server";
 import { MemoryRouter } from "react-router-dom";
 import { describe, expect, it } from "vitest";
 import App, { isProfileRoute } from "../App";
+import { applicationPath } from "../components/UsernameField";
 import { AuthProvider } from "../lib/auth";
 import { Home } from "./Home";
 
@@ -34,9 +35,35 @@ describe("Home ana sayfa kullanım amaçları ve terapist SSS", () => {
     expect(appHtml).toContain("/karsilastirma/terapistco-vs-linktree");
     expect(appHtml).toContain("/cozumler/psikolog-link-in-bio");
     expect(appHtml).toContain("/rehber/klinik-psikolog-dijital-kimlik");
-    expect(appHtml).toContain("ardaekintuncay");
+    expect(appHtml).toContain('placeholder="adinizsoyadiniz"');
     expect(appHtml).not.toContain('style="');
   });
+
+  it("yalnızca kullanıcının yazdığı profil adresini başvuruya aktarır", () => {
+    expect(applicationPath("")).toBe("/basvuru");
+    expect(applicationPath("  - ")).toBe("/basvuru");
+    expect(applicationPath("ab")).toBe("/basvuru");
+    expect(applicationPath("Çalışma Alanım")).toBe(
+      "/basvuru?kullanici_adi=calismaalanim",
+    );
+  });
+
+  it.each(["/cozumler", "/cozumler/psikolog-link-in-bio", "/basvuru"])(
+    "%s sayfasında profil adresi yalnızca yer tutucudur",
+    (path) => {
+      const html = renderToStaticMarkup(
+        <MemoryRouter initialEntries={[path]}>
+          <AuthProvider>
+            <App />
+          </AuthProvider>
+        </MemoryRouter>,
+      );
+      expect(html).toMatch(
+        /<input [^>]*placeholder="adinizsoyadiniz"[^>]*value=""/,
+      );
+      expect(html).not.toContain("ardaekintuncay");
+    },
+  );
 
   it("Özellikler (/ozellikler) sayfasını interaktif vitrin ve başvuru CTA ile sunar", () => {
     const featuresHtml = renderToStaticMarkup(
@@ -56,6 +83,9 @@ describe("Home ana sayfa kullanım amaçları ve terapist SSS", () => {
     expect(featuresHtml).toContain('id="analitik"');
     expect(featuresHtml).toContain('id="meslektas-agi"');
     expect(featuresHtml).toContain("Profil adresini seç ve başvur");
+    expect(featuresHtml).toContain("Adınız ve soyadınız");
+    expect(featuresHtml).not.toContain("Kurucu #");
+    expect(featuresHtml).not.toContain("Arda Ekin Tuncay");
     expect(featuresHtml).not.toContain('style="');
   });
 

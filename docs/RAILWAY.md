@@ -1,7 +1,7 @@
 # Railway geliştirme önizlemesi
 
 Tek Railway projesinde `web`, `api`, `Postgres` ve `Redis` servisleri bulunur.
-`web` ve `api` aynı GitHub deposunun `vibe-psych` dalını kullanır. Bilgisayarın
+`web` ve `api` aynı GitHub deposunun `main` dalını kullanır. Bilgisayarın
 ve Docker Desktop'ın açık olması gerekmez; imajları Railway derler ve çalıştırır.
 
 | Servis | Kök dizin | Port | Erişim |
@@ -40,6 +40,10 @@ Mevcut `pending/rejected` kararları, gerçek başvurular, parolalar ve randevul
 değişmez. Bu işlem yalnız önizlemede `SEED_DEMO=1` ile çalışır.
 
 ## Yönetici hesabı
+
+İlk sahip hesabı, diğer yöneticilere erişim verme ve ayrı üretim ortamı için
+[kurulum ve erişim rehberine](PRODUCTION.md) bakın. Aşağıdaki komut
+yalnız yönetici hesabı oluşturur. Başkalarına yetki verme izni yoktur.
 
 `api` servisinin Console ekranında, `/app` dizininden çalıştırın:
 

@@ -31,6 +31,16 @@ router = APIRouter(prefix="/oturum", tags=["Oturum"])
 settings = get_settings()
 
 
+def oturum_yaniti(user: Kullanici, csrf: str) -> dict:
+    return {
+        "id": user.id,
+        "rol": user.rol,
+        "yonetici_erisimi": user.yonetici_erisimi,
+        "yonetim_sahibi": user.yetki_yonetebilir,
+        "csrf": csrf,
+    }
+
+
 @router.get("/kullanici-adi/{username}")
 def kullanici_adi_durumu(username: str, request: Request, db: Db):
     """Anlık müsaitliği bildirir; benzersizliği kayıt işlemi belirler."""
@@ -156,14 +166,14 @@ def giris(body: GirisGirdi, request: Request, response: Response, db: Db):
         max_age=settings.oturum_azami_suresi,
         path="/api",
     )
-    return {"id": user.id, "rol": user.rol, "csrf": csrf}
+    return oturum_yaniti(user, csrf)
 
 
 @router.get("/ben")
 def ben(request: Request, user: AktifKullanici, db: Db):
     csrf = csrf_uret(request.cookies[COOKIE])
     db.commit()
-    return {"id": user.id, "rol": user.rol, "csrf": csrf}
+    return oturum_yaniti(user, csrf)
 
 
 @router.post("/cikis", status_code=204)

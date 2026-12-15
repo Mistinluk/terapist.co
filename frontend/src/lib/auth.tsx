@@ -9,7 +9,13 @@ import { Navigate } from "react-router-dom";
 import { api, setCsrf } from "./api";
 import { Status } from "../components/Status";
 
-type User = { id: string; rol: "uzman" | "yonetici"; csrf: string };
+export type User = {
+  id: string;
+  rol: "uzman" | "yonetici";
+  csrf: string;
+  yonetici_erisimi?: boolean;
+  yonetim_sahibi?: boolean;
+};
 type Auth = {
   user: User | null;
   ready: boolean;
@@ -20,7 +26,13 @@ type Auth = {
   ) => Promise<User>;
   logout: () => Promise<void>;
 };
-const AuthContext = createContext<Auth>(null!);
+export const AuthContext = createContext<Auth>(null!);
+
+export function canOpenWorkspace(user: User, role: User["rol"]) {
+  return (
+    user.rol === role || (role === "yonetici" && user.yonetici_erisimi === true)
+  );
+}
 
 export function AuthProvider({ children }: { children: ReactNode }) {
   const [user, setUser] = useState<User | null>(null);
@@ -105,12 +117,12 @@ export function Protected({
   role,
 }: {
   children: ReactNode;
-  role: "uzman" | "yonetici";
+  role: User["rol"];
 }) {
   const { user, ready } = useAuth();
   if (!ready) return <Status loading />;
   if (!user) return <Navigate to="/giris" replace />;
-  if (user.rol !== role)
+  if (!canOpenWorkspace(user, role))
     return (
       <div className="empty-state">
         <h1>Bu sayfa için yetkiniz yok</h1>

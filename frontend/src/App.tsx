@@ -1,10 +1,10 @@
 import {
   Link,
+  NavLink,
   Navigate,
   Route,
   Routes,
   useLocation,
-  useNavigate,
 } from "react-router-dom";
 import { useEffect, useRef, useState } from "react";
 import {
@@ -14,6 +14,7 @@ import {
   LogOut,
   Menu,
   Search,
+  ShieldCheck,
   UserPlus,
   X,
 } from "lucide-react";
@@ -22,7 +23,7 @@ import { Features } from "./pages/Features";
 import { Home } from "./pages/Home";
 import { useApi } from "./lib/useApi";
 import { Aydinlatma } from "./lib/api";
-import { useAuth, Protected } from "./lib/auth";
+import { canOpenWorkspace, useAuth, Protected } from "./lib/auth";
 import { Login } from "./pages/Login";
 import { Apply } from "./pages/Apply";
 import { Profile } from "./pages/Profile";
@@ -30,12 +31,28 @@ import { Privacy } from "./pages/Privacy";
 import { Dashboard } from "./pages/Dashboard";
 import { AppointmentDetails } from "./pages/AppointmentDetails";
 import { Admin } from "./pages/Admin";
+import { AdminInvitation } from "./pages/AdminInvitation";
 import { InvitationAccept } from "./pages/InvitationAccept";
 import { NotificationBell } from "./components/NotificationBell";
 import { Referral } from "./pages/Referral";
 import { SeoDetailPage, SeoHubPage } from "./pages/SeoLanding";
 import { SEO_FOOTER_GROUPS } from "./data/seoPages";
 import { sayfaGoruntulemeBildir } from "./lib/analytics";
+
+const workspaces = [
+  {
+    role: "uzman",
+    path: "/panel",
+    label: "Çalışma alanım",
+    icon: LayoutDashboard,
+  },
+  {
+    role: "yonetici",
+    path: "/yonetim",
+    label: "Yönetim paneli",
+    icon: ShieldCheck,
+  },
+] as const;
 
 const fixedPublicRoutes = new Set([
   "/",
@@ -85,7 +102,6 @@ export default function App() {
   const [whiteLabelPath, setWhiteLabelPath] = useState<string | null>(null);
   const menuButton = useRef<HTMLButtonElement>(null);
   const location = useLocation();
-  const navigate = useNavigate();
   const whiteLabel = whiteLabelPath === location.pathname;
   useEffect(() => {
     const onWhiteLabel = (event: Event) => {
@@ -117,11 +133,6 @@ export default function App() {
     window.addEventListener("keydown", closeWithEscape);
     return () => window.removeEventListener("keydown", closeWithEscape);
   }, [menuOpen]);
-  const workspacePath = user?.rol === "yonetici" ? "/yonetim" : "/panel";
-  const workspaceActive =
-    Boolean(user) &&
-    (location.pathname === workspacePath ||
-      location.pathname.startsWith(`${workspacePath}/`));
   const profileRoute = isProfileRoute(location.pathname);
   return (
     <>
@@ -221,21 +232,26 @@ export default function App() {
                       userRole={user.rol}
                       onNavigate={() => setMenuOpen(false)}
                     />
-                    <Link
-                      className={workspaceActive ? "nav-active" : "nav-login"}
-                      aria-current={workspaceActive ? "page" : undefined}
-                      to={workspacePath}
-                      onClick={() => setMenuOpen(false)}
-                    >
-                      <LayoutDashboard
-                        className="nav-icon"
-                        size={17}
-                        aria-hidden="true"
-                      />
-                      {user.rol === "yonetici"
-                        ? "Yönetim paneli"
-                        : "Çalışma alanım"}
-                    </Link>
+                    {workspaces
+                      .filter(({ role }) => canOpenWorkspace(user, role))
+                      .map(({ path, label, icon: Icon }) => (
+                        <NavLink
+                          key={path}
+                          to={path}
+                          end
+                          className={({ isActive }) =>
+                            isActive ? "nav-active" : "nav-login"
+                          }
+                          onClick={() => setMenuOpen(false)}
+                        >
+                          <Icon
+                            className="nav-icon"
+                            size={17}
+                            aria-hidden="true"
+                          />
+                          {label}
+                        </NavLink>
+                      ))}
                     <button
                       className="text-button nav-logout"
                       type="button"
@@ -271,7 +287,7 @@ export default function App() {
                         size={17}
                         aria-hidden="true"
                       />
-                      Uzman girişi
+                      Giriş yap
                     </Link>
                     <Link
                       className={`nav-signup-pill${location.pathname === "/basvuru" ? " is-active" : ""}`}
@@ -314,6 +330,7 @@ export default function App() {
           <Route path="/giris" element={<Login />} />
           <Route path="/basvuru" element={<Apply />} />
           <Route path="/davet/:token" element={<InvitationAccept />} />
+          <Route path="/yonetim/davet" element={<AdminInvitation />} />
           <Route path="/r/:token" element={<Referral />} />
           <Route path="/uzman/:id" element={<Profile />} />
           <Route

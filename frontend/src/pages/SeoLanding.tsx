@@ -11,7 +11,12 @@ import {
   Sparkles,
   XCircle,
 } from "lucide-react";
-import { slugifyTurkishName, UsernameField } from "../components/UsernameField";
+import {
+  applicationPath,
+  slugifyTurkishName,
+  USERNAME_PLACEHOLDER,
+  UsernameField,
+} from "../components/UsernameField";
 import { DEFAULT_TITLE, usePageMetadata } from "../lib/seoMetadata";
 import {
   SEO_FOOTER_GROUPS,
@@ -28,7 +33,7 @@ export function SeoHubPage({
   initialCategory?: SeoCategory;
 }) {
   const navigate = useNavigate();
-  const [heroSlug, setHeroSlug] = useState("ardaekintuncay");
+  const [heroSlug, setHeroSlug] = useState("");
   const [activeFilter, setActiveFilter] = useState<SeoCategory | "all">(
     initialCategory ?? "all",
   );
@@ -120,7 +125,6 @@ export function SeoHubPage({
     },
   });
 
-  const normalizedSlug = slugifyTurkishName(heroSlug);
   const filteredPages =
     activeFilter === "all"
       ? SEO_PAGES
@@ -149,13 +153,7 @@ export function SeoHubPage({
             aria-label="Hızlı profil adresi sahiplenme"
             onSubmit={(event) => {
               event.preventDefault();
-              if (normalizedSlug.length >= 3) {
-                navigate(
-                  `/basvuru?kullanici_adi=${encodeURIComponent(normalizedSlug)}`,
-                );
-              } else {
-                navigate("/basvuru");
-              }
+              navigate(applicationPath(heroSlug));
             }}
           >
             <label
@@ -170,7 +168,7 @@ export function SeoHubPage({
                 onChange={(event) =>
                   setHeroSlug(slugifyTurkishName(event.target.value))
                 }
-                placeholder="kullaniciadiniz"
+                placeholder={USERNAME_PLACEHOLDER}
                 autoComplete="off"
                 spellCheck={false}
                 maxLength={40}
@@ -335,7 +333,7 @@ export function SeoDetailPage() {
     SEO_PAGES_BY_PATH[location.pathname] ??
     (slug ? SEO_PAGES_BY_SLUG[slug] : undefined);
 
-  const [heroSlug, setHeroSlug] = useState("ardaekintuncay");
+  const [heroSlug, setHeroSlug] = useState("");
   const [bottomSlug, setBottomSlug] = useState("");
   const [bottomAvailable, setBottomAvailable] = useState(false);
   const [openFaqIdx, setOpenFaqIdx] = useState<number>(0);
@@ -420,7 +418,6 @@ export function SeoDetailPage() {
     return <SeoHubPage />;
   }
 
-  const normalizedHeroSlug = slugifyTurkishName(heroSlug);
   const others = SEO_PAGES.filter((item) => item.slug !== page.slug);
   const relatedPages = [
     ...others.filter((item) => item.category === "karsilastirma").slice(0, 2),
@@ -456,13 +453,7 @@ export function SeoDetailPage() {
             aria-label="Hızlı profil adresi sahiplenme"
             onSubmit={(event) => {
               event.preventDefault();
-              if (normalizedHeroSlug.length >= 3) {
-                navigate(
-                  `/basvuru?kullanici_adi=${encodeURIComponent(normalizedHeroSlug)}`,
-                );
-              } else {
-                navigate("/basvuru");
-              }
+              navigate(applicationPath(heroSlug));
             }}
           >
             <label
@@ -477,7 +468,7 @@ export function SeoDetailPage() {
                 onChange={(event) =>
                   setHeroSlug(slugifyTurkishName(event.target.value))
                 }
-                placeholder="kullaniciadiniz"
+                placeholder={USERNAME_PLACEHOLDER}
                 autoComplete="off"
                 spellCheck={false}
                 maxLength={40}
@@ -635,13 +626,7 @@ export function SeoDetailPage() {
           className="home-claim-form lt-bottom-claim-card"
           onSubmit={(event) => {
             event.preventDefault();
-            if (bottomAvailable) {
-              navigate(
-                `/basvuru?kullanici_adi=${encodeURIComponent(bottomSlug)}`,
-              );
-            } else {
-              navigate("/basvuru");
-            }
+            navigate(applicationPath(bottomAvailable ? bottomSlug : ""));
           }}
         >
           <UsernameField

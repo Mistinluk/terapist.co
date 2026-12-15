@@ -22,6 +22,7 @@ export type AdminAnalitikSekme =
   | "yonlendirmeler"
   | "referanslar"
   | "moderasyon"
+  | "erisim"
   | "denetim";
 
 export function AdminAnalyticsOverview({

@@ -15,7 +15,11 @@ import { Avatar } from "../components/Avatar";
 import { DiplomaItems } from "../components/DiplomaItems";
 import { MfaSetup } from "../components/MfaSetup";
 import { ProfileForm } from "../components/ProfileForm";
-import { slugifyTurkishName, UsernameField } from "../components/UsernameField";
+import {
+  slugifyTurkishName,
+  USERNAME_PLACEHOLDER,
+  UsernameField,
+} from "../components/UsernameField";
 import { api, MfaSonucu, ProfilGirdi } from "../lib/api";
 import { profileDiplomas } from "../lib/education";
 import { usePageMetadata } from "../lib/seoMetadata";
@@ -178,7 +182,7 @@ export function Apply() {
                     name="email"
                     type="email"
                     autoComplete="username"
-                    placeholder="ornek@eposta.com"
+                    placeholder="E-posta adresiniz"
                     required
                     maxLength={254}
                   />
@@ -255,7 +259,7 @@ export function Apply() {
                 <Globe size={14} aria-hidden="true" />
                 <span>
                   terapist.co/
-                  <strong>{username || "ardaekintuncay"}</strong>
+                  <strong>{username || USERNAME_PLACEHOLDER}</strong>
                 </span>
                 <span
                   className={`preview-live-pill${usernameAvailable ? " ok" : ""}`}
@@ -277,7 +281,7 @@ export function Apply() {
                   </span>
                   <h3>{draft?.ad || "Adınız ve soyadınız"}</h3>
                   <p className="preview-role">
-                    {draft?.unvan || "Mesleki unvanınız (ör. Klinik Psikolog)"}
+                    {draft?.unvan || "Mesleki unvanınız"}
                   </p>
                   <p className="preview-loc">
                     <MapPin size={13} aria-hidden="true" />
@@ -298,7 +302,7 @@ export function Apply() {
               <div className="apply-preview-chips">
                 {(draft?.uzmanliklar?.length
                   ? draft.uzmanliklar.slice(0, 4)
-                  : ["Kaygı / Anksiyete", "İlişki Sorunları", "Özdeğer"]
+                  : ["Çalışma alanlarınız"]
                 ).map((tag) => (
                   <span key={tag} className="preview-chip">
                     {tag}
@@ -306,7 +310,7 @@ export function Apply() {
                 ))}
                 {(draft?.ekoller?.length
                   ? draft.ekoller.slice(0, 2)
-                  : ["BDT", "Şema Terapi"]
+                  : ["Terapi yaklaşımlarınız"]
                 ).map((ekol) => (
                   <span key={ekol} className="preview-chip subtle">
                     {ekol}

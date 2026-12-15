@@ -11,6 +11,7 @@ import {
   MessageSquare,
   ScrollText,
   Share2,
+  ShieldCheck,
   UserPlus,
   UsersRound,
   type LucideIcon,
@@ -23,12 +24,14 @@ import {
   YonetimAnalitik,
 } from "../lib/api";
 import { useApi } from "../lib/useApi";
+import { useAuth } from "../lib/auth";
 import { Status } from "../components/Status";
 import {
   AdminAnalytics,
   type AdminAnalitikSekme,
 } from "../components/AdminAnalytics";
 import { AdminAppointments } from "../components/AdminAppointments";
+import { AdminAccess } from "../components/AdminAccess";
 import { AdminFounding } from "../components/AdminFounding";
 import { AdminClientReferrals } from "../components/AdminClientReferrals";
 import { AdminInvitations } from "../components/AdminInvitations";
@@ -125,6 +128,13 @@ const adminNavigation: AdminNavGroup[] = [
     label: "Güvenlik ve denetim",
     items: [
       {
+        id: "erisim",
+        label: "Yönetici erişimi",
+        description:
+          "Yöneticileri davet edin ve erişim yetkilerini düzenleyin.",
+        icon: ShieldCheck,
+      },
+      {
         id: "moderasyon",
         label: "Moderasyon",
         description: "Bağlantı ve alan bildirimleri",
@@ -140,22 +150,22 @@ const adminNavigation: AdminNavGroup[] = [
   },
 ];
 
-const adminTabs = adminNavigation.flatMap((group) => group.items);
-
 function adminHref(tab: AdminAnalitikSekme) {
   return tab === "analitik" ? "/yonetim" : `/yonetim?sekme=${tab}`;
 }
 
 function AdminNavigation({
+  groups,
   activeTab,
   onSelect,
 }: {
+  groups: AdminNavGroup[];
   activeTab: AdminAnalitikSekme;
   onSelect?: () => void;
 }) {
   return (
     <nav className="dashboard-navigation" aria-label="Yönetim çalışma alanı">
-      {adminNavigation.map((group) => (
+      {groups.map((group) => (
         <div className="dashboard-nav-group" key={group.label}>
           <span className="dashboard-nav-label">{group.label}</span>
           <div className="dashboard-nav-list">
@@ -193,14 +203,21 @@ function AdminNavigation({
 }
 
 export function Admin() {
+  const user = useAuth()?.user;
   const [searchParams, setSearchParams] = useSearchParams();
   const mobileNavigation = useRef<HTMLDetailsElement>(null);
-  const requestedTab = searchParams.get("sekme") as AdminAnalitikSekme | null;
-  const tab = adminTabs.some((item) => item.id === requestedTab)
-    ? requestedTab!
-    : "analitik";
+  const groups = adminNavigation.map((group) => ({
+    ...group,
+    items: group.items.filter(
+      (item) => item.id !== "erisim" || user?.yonetim_sahibi === true,
+    ),
+  }));
+  const requestedTab = searchParams.get("sekme");
   const activeNavigation =
-    adminTabs.find((item) => item.id === tab) ?? adminTabs[0];
+    groups
+      .flatMap((group) => group.items)
+      .find((item) => item.id === requestedTab) ?? groups[0].items[0];
+  const tab = activeNavigation.id;
   const ActiveNavigationIcon = activeNavigation.icon;
 
   const [page, setPage] = useState(1);
@@ -328,6 +345,7 @@ export function Admin() {
           <ChevronDown size={18} aria-hidden="true" />
         </summary>
         <AdminNavigation
+          groups={groups}
           activeTab={tab}
           onSelect={() => {
             if (mobileNavigation.current) mobileNavigation.current.open = false;
@@ -340,6 +358,7 @@ export function Admin() {
       <div className="dashboard-workspace">
         <aside className="dashboard-sidebar">
           <AdminNavigation
+            groups={groups}
             activeTab={tab}
             onSelect={() => {
               setPage(1);
@@ -416,7 +435,7 @@ export function Admin() {
             <AdminAppointments />
           ) : tab === "mesajlar" ? (
             <NotificationsAndMessages
-              userRole="yonetici"
+              userRole={user?.rol ?? "yonetici"}
               initialThreadId={searchParams.get("konu")}
               initialNotificationId={searchParams.get("bildirim")}
               onNavigateAppointments={() => navigateToTab("randevular")}
@@ -427,6 +446,8 @@ export function Admin() {
             <AdminClientReferrals />
           ) : tab === "referanslar" ? (
             <AdminInvitations onChanged={refreshCore} />
+          ) : tab === "erisim" ? (
+            <AdminAccess />
           ) : tab === "uzmanlar" ? (
             <div className="admin-section-stack">
               <div className="admin-filter-toolbar">

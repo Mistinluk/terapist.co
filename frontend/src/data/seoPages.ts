@@ -934,7 +934,7 @@ export const SEO_PAGES: SeoPageData[] = [
       {
         number: "01",
         title: "Tire (-) kullanmadan net adresinizi seçin",
-        text: "terapist.co/ardaekintuncay gibi akılda kalıcı, doğrudan isminizden oluşan adresinizi alın.",
+        text: "Adınız ve soyadınızla terapist.co/adinizsoyadiniz biçiminde bir adres seçin.",
       },
       {
         number: "02",
@@ -952,7 +952,7 @@ export const SEO_PAGES: SeoPageData[] = [
         question:
           "Kullanıcı adımı tire (-) olmadan doğrudan ad ve soyad şeklinde alabilir miyim?",
         answer:
-          "Evet. Terapist.co üzerinde adresler terapist.co/ardaekintuncay gibi tire içermeyen, yalın ve kolay okunur biçimde oluşturulur.",
+          "Evet. Profil adresinizi terapist.co/adinizsoyadiniz biçiminde, tire kullanmadan oluşturabilirsiniz.",
       },
       {
         question: "Sosyal medya hesaplarımı ikon olarak ekleyebilir miyim?",

@@ -24,12 +24,7 @@ const reservedNames = new Set([
   "admin",
 ]);
 
-const EXAMPLE_SLUGS = [
-  "ardaekintuncay",
-  "elifkaya",
-  "selinaksoy",
-  "merveyilmaz",
-];
+export const USERNAME_PLACEHOLDER = "adinizsoyadiniz";
 
 export function slugifyTurkishName(input: string): string {
   const map: Record<string, string> = {
@@ -57,6 +52,13 @@ export function slugifyTurkishName(input: string): string {
     .slice(0, 40);
 }
 
+export function applicationPath(input: string): string {
+  const slug = slugifyTurkishName(input);
+  return slug.length >= 3
+    ? `/basvuru?kullanici_adi=${encodeURIComponent(slug)}`
+    : "/basvuru";
+}
+
 export function UsernameField({
   value,
   onChange,
@@ -70,19 +72,10 @@ export function UsernameField({
 }) {
   const [result, setResult] = useState<Availability>();
   const [checking, setChecking] = useState(false);
-  const [placeholderIndex, setPlaceholderIndex] = useState(0);
   const inputRef = useRef<HTMLInputElement>(null);
   const validFormat = /^[a-z][a-z0-9]{1,38}[a-z0-9]$/.test(value);
   const reserved = reservedNames.has(value);
   const valid = validFormat && !reserved;
-
-  useEffect(() => {
-    if (value) return;
-    const interval = window.setInterval(() => {
-      setPlaceholderIndex((prev) => (prev + 1) % EXAMPLE_SLUGS.length);
-    }, 2800);
-    return () => window.clearInterval(interval);
-  }, [value]);
 
   useEffect(() => {
     setResult(undefined);
@@ -150,7 +143,7 @@ export function UsernameField({
             minLength={3}
             maxLength={40}
             pattern="[a-z][a-z0-9]{1,38}[a-z0-9]"
-            placeholder={EXAMPLE_SLUGS[placeholderIndex]}
+            placeholder={USERNAME_PLACEHOLDER}
             required
           />
           <span className="username-badge" aria-hidden="true">

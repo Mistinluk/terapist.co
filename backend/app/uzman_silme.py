@@ -49,7 +49,7 @@ def silme_engelleri(
 ) -> list[str]:
     """Önizleme ve DELETE aynı kuralları kullanır; klinik veri okunmaz."""
     reasons = []
-    if account.rol != "uzman":
+    if account.rol != "uzman" or account.ek_yonetici:
         reasons.append("Yönetici hesapları bu işlemle silinemez.")
     checks = [
         (

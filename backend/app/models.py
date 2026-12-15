@@ -18,6 +18,7 @@ from sqlalchemy import (
     Text,
     UniqueConstraint,
     column,
+    false,
     select,
     table,
     text,
@@ -59,9 +60,47 @@ class Kullanici(Base):
     email: Mapped[str] = mapped_column(String(254), unique=True)
     parola_ozeti: Mapped[str] = mapped_column(Text)
     rol: Mapped[str] = mapped_column(default="uzman")
+    ek_yonetici: Mapped[bool] = mapped_column(
+        default=False, server_default=false()
+    )
+    yonetim_sahibi: Mapped[bool] = mapped_column(
+        default=False, server_default=false()
+    )
     aktif: Mapped[bool] = mapped_column(default=True)
     mfa_sirri: Mapped[str | None] = mapped_column(Text)
     son_mfa_adimi: Mapped[int] = mapped_column(default=-1)
+
+    @property
+    def yonetici_erisimi(self) -> bool:
+        return self.aktif and (
+            self.rol == "yonetici"
+            or (
+                self.rol == "uzman"
+                and self.ek_yonetici
+                and bool(self.mfa_sirri)
+            )
+        )
+
+    @property
+    def yetki_yonetebilir(self) -> bool:
+        return (
+            self.aktif
+            and self.rol == "yonetici"
+            and self.yonetim_sahibi
+            and bool(self.mfa_sirri)
+        )
+
+
+class YoneticiDaveti(Base):
+    """Yalnız bekleyen yönetici davetleri, tek kullanımlık anahtar özeti."""
+
+    __tablename__ = "yonetici_davetleri"
+
+    id: Mapped[str] = mapped_column(primary_key=True, default=yeni_id)
+    email: Mapped[str] = mapped_column(String(254), unique=True)
+    token_ozeti: Mapped[str] = mapped_column(String(64), unique=True)
+    sahip_id: Mapped[str] = mapped_column(ForeignKey("kullanicilar.id"))
+    bitis: Mapped[int]
 
 
 class Uzman(Base):
