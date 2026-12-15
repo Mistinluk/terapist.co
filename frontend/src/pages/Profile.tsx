@@ -38,9 +38,11 @@ import {
   para,
 } from "../lib/api";
 import { useApi } from "../lib/useApi";
+import { profileDiplomas } from "../lib/education";
 import { useAuth } from "../lib/auth";
 import { Status } from "../components/Status";
 import { Avatar } from "../components/Avatar";
+import { DiplomaItems } from "../components/DiplomaItems";
 import { ProfileLocation } from "../components/ProfileLocation";
 import { ProfileResources } from "../components/ProfileResources";
 import { AppointmentCalendar } from "../components/AppointmentCalendar";
@@ -882,12 +884,9 @@ export function Profile() {
     );
   if (!p || !therapistId) return null;
 
+  const diplomas = profileDiplomas(p);
   const hasEducation = Boolean(
-    p.egitim_universite ||
-    p.egitim_program ||
-    p.egitim_derece ||
-    p.egitim.length ||
-    p.kurumlar.length,
+    diplomas.length || p.egitim.length || p.kurumlar.length,
   );
   const peerAreas = peerSpecialties.data?.alanlar ?? [];
   const maxPeerCount = Math.max(
@@ -1259,32 +1258,15 @@ export function Profile() {
                     <h2 id="education-title">Eğitim ve deneyim</h2>
                     {hasEducation ? (
                       <ol className="education-timeline">
-                        {p.egitim_derece && (
-                          <li>
-                            <span>Derece</span>
-                            <strong>{p.egitim_derece}</strong>
-                          </li>
-                        )}
-                        {p.egitim_program && (
-                          <li>
-                            <span>Program</span>
-                            <strong>{p.egitim_program}</strong>
-                          </li>
-                        )}
-                        {p.egitim_universite && (
-                          <li>
-                            <span>Üniversite</span>
-                            <strong>{p.egitim_universite}</strong>
-                          </li>
-                        )}
-                        {p.egitim.map((item) => (
-                          <li key={item}>
+                        <DiplomaItems diplomas={diplomas} />
+                        {p.egitim.map((item, index) => (
+                          <li key={index}>
                             <span>Ek eğitim</span>
                             <strong>{item}</strong>
                           </li>
                         ))}
-                        {p.kurumlar.map((item) => (
-                          <li key={item}>
+                        {p.kurumlar.map((item, index) => (
+                          <li key={index}>
                             <span>Çalıştığı kurum</span>
                             <strong>{item}</strong>
                           </li>

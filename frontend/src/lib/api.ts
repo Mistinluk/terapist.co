@@ -73,6 +73,11 @@ export async function uploadProfilePhoto(
 }
 
 export type CalismaSaati = { gun: number; baslangic: number; bitis: number };
+export type Diploma = {
+  derece: string;
+  program: string;
+  universite: string;
+};
 export type ProfilGirdi = {
   ad: string;
   unvan: string;
@@ -93,6 +98,7 @@ export type ProfilGirdi = {
   egitim_universite: string;
   egitim_program: string;
   egitim_derece: string;
+  ek_diplomalar?: Diploma[];
   kurumlar: string[];
   sosyal_baglantilar: Partial<
     Record<"instagram" | "linkedin" | "x" | "youtube" | "website", string>

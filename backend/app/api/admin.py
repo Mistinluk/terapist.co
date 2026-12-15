@@ -198,7 +198,7 @@ def duzenle(uzman_id: str, body: ProfilGirdi, user: Yonetici, db: Db):
     profile = db.get(Uzman, uzman_id, with_for_update=True)
     if not profile or profile.arsivli:
         raise HTTPException(404, "Uzman bulunamadı.")
-    for key, value in body.model_dump(mode="json").items():
+    for key, value in body.guncelleme_alanlari().items():
         setattr(profile, key, value)
     denetle(db, "uzman.duzenle", user.id, uzman_id)
     db.commit()

@@ -79,6 +79,41 @@ def test_html_kullanici_icerigini_kacislar(env):
     assert '<img src=x onerror="alert(1)">' not in response.text
 
 
+def test_diplomalar_sirayla_gosterilir_universiteler_tekrarlanmaz(env):
+    client, factory, ids, _ = env
+    _prepare_profile(factory, ids)
+    with factory() as db:
+        owner = db.get(Uzman, ids[0])
+        owner.egitim_derece = "Lisans"
+        owner.egitim_program = "Psikoloji"
+        owner.ek_diplomalar = [
+            {
+                "derece": "Yüksek Lisans",
+                "program": "Klinik & Sosyal",
+                "universite": owner.egitim_universite,
+            },
+            {"derece": "Doktora", "universite": "İkinci Üniversite"},
+        ]
+        owner.egitim = ["BDT, Temel Eğitim"]
+        db.commit()
+
+    html = client.get("/ornek-uzman").text
+    assert (
+        "<li>Lisans · Psikoloji · Örnek Üniversitesi</li>"
+        "<li>Yüksek Lisans · Klinik &amp; Sosyal · Örnek Üniversitesi</li>"
+        "<li>Doktora · İkinci Üniversite</li>"
+        "<li>BDT, Temel Eğitim</li>" in html
+    )
+    graph = search(r'<script type="application/ld\+json">(.+?)</script>', html)
+    assert graph is not None
+    nodes = json.loads(graph.group(1))["@graph"]
+    person = next(node for node in nodes if node["@type"] == "Person")
+    assert [school["name"] for school in person["alumniOf"]] == [
+        "Örnek Üniversitesi",
+        "İkinci Üniversite",
+    ]
+
+
 def test_uretim_profili_sabit_derleme_dosyalarini_ve_dar_cspyi_kullanir(
     env, monkeypatch
 ):

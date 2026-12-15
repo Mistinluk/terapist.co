@@ -23,7 +23,9 @@ import {
   UserRound,
 } from "lucide-react";
 import { ProfilGirdi, uploadProfilePhoto } from "../lib/api";
+import { readEducation } from "../lib/education";
 import { Avatar } from "./Avatar";
+import { EducationEditor } from "./EducationEditor";
 import { GoogleCalendarCard } from "./GoogleCalendarCard";
 import { DAYS, WeeklyScheduleEditor } from "./WeeklyScheduleEditor";
 
@@ -109,7 +111,7 @@ const WIZARD_STEPS = [
     id: 2,
     number: "03",
     title: "Uzmanlık ve eğitim",
-    subtitle: "Çalışma alanlarınız, ekoller ve bağlantılar",
+    subtitle: "Çalışma alanları, diplomalar ve bağlantılar",
   },
   {
     id: 3,
@@ -159,11 +161,7 @@ export function readProfile(form: FormData): ProfilGirdi {
     kitle: list("kitle"),
     diller: list("diller"),
     uzmanliklar: list("uzmanliklar"),
-    egitim: list("egitim"),
-    egitim_universite: text("egitim_universite"),
-    egitim_program: text("egitim_program"),
-    egitim_derece: text("egitim_derece"),
-    kurumlar: list("kurumlar"),
+    ...readEducation(form),
     sosyal_baglantilar: Object.fromEntries(
       socialKeys
         .map((key) => [key, text(`sosyal_${key}`)])
@@ -215,7 +213,6 @@ export function ProfileForm({
     googleCalendarCallback ? "takvim" : "kimlik",
   );
   const [bioExpanded, setBioExpanded] = useState(false);
-  const [eduExpanded, setEduExpanded] = useState(false);
   const [photoUrl, setPhotoUrl] = useState(profile?.profil_fotografi_url || "");
   const [photoMeta, setPhotoMeta] = useState<{
     boyut_bayt: number;
@@ -230,7 +227,11 @@ export function ProfileForm({
   const inputRefs = useRef<
     Partial<Record<keyof ProfilGirdi, HTMLInputElement>>
   >({});
-  const [chipTick, setChipTick] = useState(0);
+  const [draftRevision, setDraftRevision] = useState(0);
+
+  function refreshDraft() {
+    setDraftRevision((revision) => revision + 1);
+  }
 
   function syncDraft() {
     if (!formRef.current || !onDraftChange) return;
@@ -246,7 +247,7 @@ export function ProfileForm({
   useEffect(() => {
     syncDraft();
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [photoUrl, chipTick]);
+  }, [photoUrl, draftRevision]);
 
   useEffect(() => {
     if (googleCalendarCallback) {
@@ -309,7 +310,7 @@ export function ProfileForm({
         )
       : [...current, item];
     input.value = next.join(", ");
-    setChipTick((t) => t + 1);
+    refreshDraft();
   }
 
   function isChipSelected(key: keyof ProfilGirdi, item: string): boolean {
@@ -374,7 +375,7 @@ export function ProfileForm({
           }
         }
       }
-    } else if (!wizardMode) {
+    } else {
       const allControls = formEl.querySelectorAll<
         HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement
       >("input, textarea, select");
@@ -385,7 +386,12 @@ export function ProfileForm({
           );
           const secId = parentSection?.dataset.profileSection as
             ProfileSectionTab | undefined;
-          if (secId && sectionTab !== "tumu" && sectionTab !== secId) {
+          if (
+            !wizardMode &&
+            secId &&
+            sectionTab !== "tumu" &&
+            sectionTab !== secId
+          ) {
             setSectionTab(secId);
           }
           if (
@@ -394,12 +400,6 @@ export function ProfileForm({
             control.name === "adres"
           ) {
             setBioExpanded(true);
-          }
-          if (
-            control.name.startsWith("egitim") ||
-            control.name === "kurumlar"
-          ) {
-            setEduExpanded(true);
           }
           window.setTimeout(() => control.reportValidity(), 40);
           return;
@@ -448,7 +448,7 @@ export function ProfileForm({
             maxLength={maxLength}
             placeholder={placeholder}
             onChange={() => {
-              if (suggestions) setChipTick((t) => t + 1);
+              if (suggestions) refreshDraft();
             }}
             defaultValue={
               Array.isArray(profile?.[key])
@@ -871,38 +871,8 @@ export function ProfileForm({
           </fieldset>
         </div>
 
-        <div
-          className={`profile-subcard collapsible-subcard${eduExpanded || wizardMode ? " is-open" : ""}`}
-        >
-          <button
-            type="button"
-            className="subcard-toggle-btn"
-            aria-expanded={eduExpanded || wizardMode}
-            onClick={() => setEduExpanded((prev) => !prev)}
-          >
-            <div>
-              <strong>Akademik eğitim, üniversite ve kurum bilgileri</strong>
-              <small>
-                {profile?.egitim_universite
-                  ? `${profile.egitim_universite}${profile.egitim_program ? ` · ${profile.egitim_program}` : ""}`
-                  : "Üniversite, bölüm, derece, sertifikalar ve çalıştığınız kurumlar"}
-              </small>
-            </div>
-            <span className="subcard-chevron" aria-hidden="true">
-              <ChevronDown size={17} />
-            </span>
-          </button>
-          <div className="subcard-body">
-            <div className="form-grid compact-triple-grid">
-              {field("egitim_universite", "Üniversite", false, 150)}
-              {field("egitim_program", "Program / bölüm", false, 150)}
-              {field("egitim_derece", "Akademik derece", false, 100)}
-            </div>
-            <div className="form-grid">
-              {field("egitim", "Eğitim ve sertifikalar", false, 1000)}
-              {field("kurumlar", "Çalıştığınız kurumlar", false, 1000)}
-            </div>
-          </div>
+        <div className="profile-subcard">
+          <EducationEditor profile={profile} onRowsChange={refreshDraft} />
         </div>
       </section>
       <section

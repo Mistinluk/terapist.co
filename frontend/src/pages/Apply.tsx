@@ -12,10 +12,12 @@ import {
   Sparkles,
 } from "lucide-react";
 import { Avatar } from "../components/Avatar";
+import { DiplomaItems } from "../components/DiplomaItems";
 import { MfaSetup } from "../components/MfaSetup";
 import { ProfileForm } from "../components/ProfileForm";
 import { slugifyTurkishName, UsernameField } from "../components/UsernameField";
 import { api, MfaSonucu, ProfilGirdi } from "../lib/api";
+import { profileDiplomas } from "../lib/education";
 import { usePageMetadata } from "../lib/seoMetadata";
 
 export function Apply() {
@@ -36,6 +38,7 @@ export function Apply() {
 
   if (result) return <MfaSetup result={result} />;
 
+  const diplomas = profileDiplomas(draft);
   const checks = [
     {
       label: "Özel profil adresi (terapist.co/…)",
@@ -310,6 +313,12 @@ export function Apply() {
                   </span>
                 ))}
               </div>
+
+              {diplomas.length > 0 && (
+                <ol className="apply-preview-diplomas" aria-label="Diplomalar">
+                  <DiplomaItems diplomas={diplomas} />
+                </ol>
+              )}
 
               <div className="apply-preview-footer">
                 <div>

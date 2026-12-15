@@ -109,6 +109,7 @@ class Uzman(Base):
     egitim_universite: Mapped[str] = mapped_column(String(150), default="")
     egitim_program: Mapped[str] = mapped_column(String(150), default="")
     egitim_derece: Mapped[str] = mapped_column(String(100), default="")
+    ek_diplomalar: Mapped[list] = mapped_column(JSON, default=list)
     kurumlar: Mapped[list] = mapped_column(JSON, default=list)
     sosyal_baglantilar: Mapped[dict] = mapped_column(JSON, default=dict)
     calisma_saatleri: Mapped[list] = mapped_column(JSON, default=list)

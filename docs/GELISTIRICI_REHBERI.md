@@ -44,6 +44,10 @@ yüklenmez. [ER diyagramı ve tablo açıklamaları](VERITABANI.md) veri modelin
 
 ## Örnek akışlar
 
+**Diploma ekleme** için [kod örneğini](ADDING_A_DEGREE.md) izleyin.
+Rehber, yeni bir derece seçeneğinin hangi satıra ekleneceğini ve ikinci
+diplomanın formdan veritabanına nasıl taşındığını gösterir.
+
 **Eşleştirme:** `Directory.tsx` tercihleri React belleğinde tutar.
 `matchingRequest` bunları JSON gövdesine dönüştürür; `useApi` anonim POST gönderir.
 `api/matching.py` hız sınırını kontrol eder ve `uzman_eslestir` çağırır. Hizmet

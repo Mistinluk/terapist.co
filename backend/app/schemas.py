@@ -63,6 +63,12 @@ class CalismaSaati(Sema):
         return self
 
 
+class Diploma(Sema):
+    derece: KisaMetin
+    universite: str = Field(default="", max_length=150)
+    program: str = Field(default="", max_length=150)
+
+
 class ProfilGirdi(Sema):
     ad: str = Field(min_length=3, max_length=150)
     unvan: str = Field(default="", max_length=100)
@@ -87,6 +93,7 @@ class ProfilGirdi(Sema):
     egitim_universite: str = Field(default="", max_length=150)
     egitim_program: str = Field(default="", max_length=150)
     egitim_derece: str = Field(default="", max_length=100)
+    ek_diplomalar: list[Diploma] = Field(default_factory=list, max_length=14)
     kurumlar: list[KisaMetin] = Field(default_factory=list, max_length=15)
     sosyal_baglantilar: dict[
         Literal["instagram", "linkedin", "x", "youtube", "website"], str
@@ -95,6 +102,13 @@ class ProfilGirdi(Sema):
     calisma_saatleri: list[CalismaSaati] = Field(
         default_factory=list, max_length=7
     )
+
+    def guncelleme_alanlari(self) -> dict:
+        """Alan yoksa ek diplomaları koru, boş liste gönderilirse temizle."""
+        values = self.model_dump(mode="json")
+        if "ek_diplomalar" not in self.model_fields_set:
+            values.pop("ek_diplomalar")
+        return values
 
     @field_validator("calisma_saatleri")
     @classmethod

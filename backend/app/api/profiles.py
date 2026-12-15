@@ -147,15 +147,20 @@ def kendi_profili(me: AktifUzman):
 def profil_guncelle(body: ProfilGirdi, me: AktifUzman, db: Db):
     # Randevu ekleme ve takvim değişikliği aynı uzman satırını kilitler.
     db.refresh(me, with_for_update=True)
+    updates = body.guncelleme_alanlari()
+    review_fields = (
+        "ad",
+        "unvan",
+        "egitim",
+        "egitim_universite",
+        "egitim_program",
+        "egitim_derece",
+        "ek_diplomalar",
+    )
     if any(
-        [
-            me.ad != body.ad,
-            me.unvan != body.unvan,
-            me.egitim != body.egitim,
-            me.egitim_universite != body.egitim_universite,
-            me.egitim_program != body.egitim_program,
-            me.egitim_derece != body.egitim_derece,
-        ]
+        getattr(me, key) != updates[key]
+        for key in review_fields
+        if key in updates
     ):
         me.onayli = False
         verification = db.scalar(
@@ -168,7 +173,7 @@ def profil_guncelle(body: ProfilGirdi, me: AktifUzman, db: Db):
             verification.incelenme = None
             verification.inceleyen_kullanici_id = None
     old_photo = me.profil_fotografi_url
-    for key, value in body.model_dump(mode="json").items():
+    for key, value in updates.items():
         setattr(me, key, value)
     denetle(db, "profil.guncelle", me.kullanici_id, me.id)
     db.commit()

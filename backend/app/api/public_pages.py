@@ -56,12 +56,26 @@ def _profile_html(profile: Uzman) -> str:
     approaches = ", ".join(escape(value) for value in profile.ekoller)
     audiences = ", ".join(escape(value) for value in profile.kitle)
     specialties = ", ".join(escape(value) for value in profile.uzmanliklar)
+    published = public_profile(profile)
+    diplomas = [
+        (
+            published.egitim_derece,
+            published.egitim_program,
+            published.egitim_universite,
+        )
+    ]
+    diplomas.extend(
+        (d.derece, d.program, d.universite) for d in published.ek_diplomalar
+    )
+    degrees = [" · ".join(filter(None, row)) for row in diplomas]
     education = "".join(
-        f"<li>{escape(value)}</li>" for value in profile.egitim
+        f"<li>{escape(value)}</li>"
+        for value in [*degrees, *profile.egitim]
+        if value
     )
     initial_profile = escape(
         json.dumps(
-            public_profile(profile).model_dump(mode="json"),
+            published.model_dump(mode="json"),
             ensure_ascii=False,
             separators=(",", ":"),
         ),
@@ -111,11 +125,13 @@ def _profile_html(profile: Uzman) -> str:
         person_node["image"] = effective_image
     if knows_about:
         person_node["knowsAbout"] = knows_about
-    if profile.egitim_universite:
-        person_node["alumniOf"] = {
-            "@type": "CollegeOrUniversity",
-            "name": profile.egitim_universite,
-        }
+    schools = dict.fromkeys(school for _, _, school in diplomas if school)
+    if schools:
+        alumni = [
+            {"@type": "CollegeOrUniversity", "name": school}
+            for school in schools
+        ]
+        person_node["alumniOf"] = alumni[0] if len(alumni) == 1 else alumni
     if profile.sehir or profile.ilce:
         person_node["workLocation"] = {
             "@type": "Place",

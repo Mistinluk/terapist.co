@@ -112,7 +112,7 @@ yanıtında bulunur; veritabanında SHA-256 özeti tutulur.
 | Tablo | Saklanan bilgiler |
 | --- | --- |
 | `kullanicilar` | Kimlik, benzersiz e-posta, parola özeti, rol, etkinlik ve şifreli MFA sırrı. Diyagramda gösterilmeyen `son_mfa_adimi`, aynı TOTP adımının tekrar kullanımını denetler. |
-| `uzmanlar` | Kullanıcı bağlantısı, benzersiz pasaport kullanıcı adı, üyelik zamanı, profil, yayın durumu ve kişiye özel davet limiti. Diyagramda gösterilmeyen metin/sayı alanları: `ilce`, `biyografi`, `deneyim_yili`, `adres`. Ek JSON alanları: `ekoller`, `kitle`, `formatlar`, `uzmanliklar`, `egitim`, `kurumlar`. |
+| `uzmanlar` | Kullanıcı bağlantısı, benzersiz pasaport kullanıcı adı, üyelik zamanı, profil, yayın durumu ve kişiye özel davet limiti. İlk diploma `egitim_derece`, `egitim_program` ve `egitim_universite` alanlarındadır. [Ek diplomalar](ADDING_A_DEGREE.md) sırasıyla `ek_diplomalar` JSON listesinde, diğer eğitim ve sertifikalar `egitim` listesinde tutulur. Diğer alanlar arasında `ilce`, `biyografi`, `deneyim_yili`, `adres`, `ekoller`, `kitle`, `formatlar`, `uzmanliklar` ve `kurumlar` bulunur. |
 | `oturumlar` | Ham oturum belirteci yerine özeti, kullanıcı bağlantısı, CSRF özeti ve zamanlar. |
 | `randevular` | Uzman bağlantısı, başlangıç zamanı, şifreli danışan adı/telefonu, durum, oluşturma zamanı ve aydınlatma metninin sürümü. |
 | `tavsiyeler` | Profil sahibinin çalışmadığı bir uzmanlık alanı, o alanda önerdiği doğrulanmış terapist ve oluşturulma zamanı. Eski genel tavsiyeler migration sırasında `Genel yönlendirme` etiketiyle korunur. |

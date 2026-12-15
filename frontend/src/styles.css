@@ -4869,6 +4869,7 @@ input:not([type="checkbox"]):not([type="radio"]) {
   display: grid;
   gap: 3px;
   padding: 0 0 22px 20px;
+  overflow-wrap: anywhere;
 }
 .education-timeline li:last-child {
   padding-bottom: 0;
@@ -9905,6 +9906,29 @@ input:not([type="checkbox"]):not([type="radio"]) {
   color: #475569;
 }
 
+.apply-preview-diplomas {
+  display: grid;
+  gap: 10px;
+  list-style: none;
+  margin: 0 0 16px;
+  padding: 0;
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+
+.apply-preview-diplomas li {
+  display: grid;
+  gap: 3px;
+  border-left: 3px solid var(--lt-sky-200);
+  padding-left: 10px;
+}
+
+.apply-preview-diplomas span {
+  color: var(--lt-cobalt-600);
+  font-size: 12px;
+  font-weight: 700;
+}
+
 .apply-preview-footer {
   display: flex;
   align-items: center;
@@ -10780,6 +10804,150 @@ input:not([type="checkbox"]):not([type="radio"]) {
 
 .profile-subcard + .profile-subcard {
   margin-top: 14px;
+}
+
+.education-editor {
+  container-type: inline-size;
+  color: var(--lt-ink-900);
+  font-size: 14px;
+}
+
+.education-list {
+  display: grid;
+  gap: 10px;
+}
+
+.education-list + .education-list {
+  border-top: 1px solid var(--line);
+  padding-top: 12px;
+  margin-top: 14px;
+}
+
+.education-heading,
+.education-list h3,
+.degree-options,
+.education-entry {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.education-heading {
+  justify-content: space-between;
+}
+
+.education-heading,
+.degree-options {
+  flex-wrap: wrap;
+}
+
+.education-list h3 {
+  margin: 0;
+  font-size: 17px;
+  letter-spacing: -0.02em;
+}
+
+.education-list h3 svg {
+  color: var(--lt-cobalt-500);
+}
+
+.education-list p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.education-add,
+.education-remove {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 36px;
+  gap: 5px;
+  padding: 6px 10px;
+  border: 1px solid transparent;
+  border-radius: 10px;
+  background: transparent;
+  color: var(--lt-cobalt-600);
+  font-size: 13px;
+  font-weight: 650;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+.degree-options .education-add {
+  border-color: #cbd8ee;
+  background: white;
+}
+
+.education-add:hover {
+  border-color: var(--lt-cobalt-500);
+  background: var(--lt-sky-100);
+}
+
+.education-remove {
+  flex-shrink: 0;
+  color: var(--muted);
+}
+
+.education-remove:hover {
+  color: #b42318;
+  background: #fff1f0;
+}
+
+.education-editor .diploma-row {
+  position: relative;
+  min-width: 0;
+  margin: 6px 0;
+  padding: 18px 14px 14px;
+  border: 1px solid #d4dff2;
+  border-radius: 12px;
+  background: white;
+}
+
+.education-editor .diploma-row legend {
+  color: var(--lt-cobalt-600);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.diploma-row .education-remove {
+  position: absolute;
+  top: -27px;
+  right: 10px;
+  background: #fbfcff;
+  font-size: 12px;
+}
+
+.diploma-fields {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.diploma-fields:has(input[name="egitim_derece"]) {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.education-editor .diploma-fields .field {
+  min-width: 0;
+  margin: 0;
+  gap: 6px;
+}
+
+.education-editor input,
+.education-editor select {
+  min-width: 0;
+  width: 100%;
+  scroll-margin-block: 120px;
+}
+
+@container (max-width: 560px) {
+  .education-editor .diploma-fields,
+  .diploma-fields:has(input[name="egitim_derece"]) {
+    grid-template-columns: minmax(0, 1fr);
+  }
 }
 
 .collapsible-subcard {

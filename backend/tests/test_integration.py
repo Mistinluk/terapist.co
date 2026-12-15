@@ -38,6 +38,16 @@ def test_basvuru_mfa_profil_onayi(env):
         "arsivli",
     ]:
         profile.pop(field)
+    profile["egitim_derece"] = "Lisans"
+    profile["ek_diplomalar"] = [
+        {
+            "derece": "Yüksek Lisans",
+            "program": "Klinik Psikoloji",
+            "universite": "Örnek Üniversitesi, Ankara",
+        },
+        {"derece": "Doktora (PhD)", "program": "Psikoloji", "universite": ""},
+    ]
+    profile["egitim"] = ["Şema Terapi, Temel Eğitim"]
     body = {"email": "yeni@example.com", "parola": PAROLA, "profil": profile}
     created = client.post("/api/oturum/basvuru", json=body)
     assert created.status_code == 201, created.text
@@ -81,7 +91,11 @@ def test_basvuru_mfa_profil_onayi(env):
         ).status_code
         == 204
     )
-    assert client.get(f"/api/uzmanlar/{expert_id}").status_code == 200
+    published = client.get(f"/api/uzmanlar/{expert_id}")
+    assert published.status_code == 200
+    assert published.json()["egitim_derece"] == "Lisans"
+    assert published.json()["ek_diplomalar"] == profile["ek_diplomalar"]
+    assert published.json()["egitim"] == profile["egitim"]
 
 
 def test_kullanici_adi_secimi_ve_cakisma(env):
